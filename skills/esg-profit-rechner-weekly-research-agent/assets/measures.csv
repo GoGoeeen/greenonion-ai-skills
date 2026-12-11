@@ -1,0 +1,468 @@
+measure_id,measure_name,short_description,success_lever,esg_category,business_area,measure_category,source_type,evidence_strength,formula_relevance,size_basis,formula,formula_explanation,formula_type,input_parameters,input_variable,input_lower_bound,input_upper_bound,input_step,input_unit,default_assumptions,bandwidth_lower,bandwidth_upper,bandwidth_reason,double_counting_note,timing_bucket,lag_months,ramp_months,reporting_role,primary_source_text,primary_source_link_or_ref,status,todo_status,todo_note
+people_satisfaction,Mitarbeiterzufriedenheit steigern,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,,Umsatz,revenue * 0.0025 * deltaSatisfaction * 100 * f,"Die Formel nimmt als Basis den Bruttoertrag (oder konservativ Umsatz * 30 Prozent, falls grossProfit fehlt). Dann wird ein kleiner Wirkfaktor (0,15 Prozent pro 1 Prozentpunkt Zufriedenheit) mit der Änderung der Zufriedenheit multipliziert. Ergebnis ist der geschätzte jährliche Mehrertrag bzw. Ergebnisbeitrag. Der Faktor f skaliert nach Branche und Szenario.",study_based,revenue; deltaSatisfaction; f,deltaSatisfaction,-10.0,10.0,1.0,%,,0.7,1.3,"Human-/Org-Effekt, Umsetzung streut",,mid,9,9,none,"Edmans_Employee Happiness and Productivity_Oxford, 2023","Edman Employee Happiness Study
+
+""Garrido-Ruso et al. 2024 (ESG-Implementierung in KMU: Social/Labor & Performance)",existing_measure,,
+people_sickness,Krankenstand reduzieren,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Primärstudie,hoch,,Personalkosten + Wertschöpfung,"alpha=alpha_direct (default 0.7); beta=0.0024; valueAdded = revenue - (materialCosts + energyCosts + servicesCosts); pp = CLAMP(deltaSickness_pp OR deltaSickness*100, -2..0); share=pp/100; directSavings=personnelCosts*alpha*(-share)*f; productivityGain=valueAdded*beta*(-pp)*f; total=directSavings+productivityGain","Die Formel hat zwei Bausteine:
+
+Direkte Einsparung: Ein Teil der Personalkosten wird als tatsächlich vermeidbar angesetzt (alpha, Default 0,7). Weniger Krankenstand bedeutet weniger bezahlte Ausfallzeit.
+
+Produktivitätsgewinn: Zusätzlich wird auf die Wertschöpfung geschaut (Umsatz minus Material, Energie, Dienstleistungen). Weniger Krankenstand erhöht die Wertschöpfung leicht (beta-Faktor).
+Die Verbesserung wird als Prozentpunkte begrenzt (Clamp -2 bis 0), damit es realistisch bleibt. Beide Teile werden mit f skaliert und addiert.",study_based,revenue; materialCosts; energyCosts; servicesCosts; personnelCosts; deltaSickness_pp (oder deltaSickness); f; alpha_direct(optional),deltaSickness_pp,-2.0,0.0,0.1,%,"alpha_direct=0,7; beta=0,0024; Clamp ΔKrankheit -2..0 pp",0.7,1.3,"Human-/Produktivitätseffekt, stark betriebsabhängig",,mid,9,9,none,"WIFO Fehlzeitenreport 2022 (AT) + Grinza & Rycx (IZA DP 11543, 2018)","Grinza & Rycx, [INTERNE QUELLE, LOKAL KONFIGURIEREN]
+",existing_measure,,
+people_turnover,Fluktuation senken / Retention erhöhen,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Branchen- / Beratungsstudie,mittel,Residualeffekt nach Abzug des durch Weiterbildung erklärten Anteils (Doppelzählung vermeiden),Personalkosten,ABS(deltaTurnover) * employees * 15000 * f. Hinweis: In measures.ts ist Kundenbindung/Retention separat (id 'retention'); diese Zeile ist auf 'turnover' gemappt.,"Die Formel rechnet: Wie viele Kündigungen werden vermieden (deltaTurnover * Mitarbeiterzahl) und multipliziert das mit 15.000 EUR Kosten pro Ersatz (Recruiting, Einarbeitung, Produktivitätseinbruch). Ergebnis ist die jährliche Kosteneinsparung, skaliert mit f.",benchmark_based,employees; deltaTurnover; f; costPerQuit(optional),deltaTurnover,-10.0,0.0,0.5,%,costPerQuit=15.000 EUR,0.6,1.4,"Kosten pro Abgang & Umsetzung variieren, Evidenz mittel",Überschneidung mit Green HRM/Leadership. Exklusiv machen oder residualisieren.,mid,9,9,none,Deloitte Fluktuationsstudie 2023 (Hinweis: Wechselwirkung mit Weiterbildung; Doppelzählung vermeiden),Deloitte Fluktuationsstudie,existing_measure,,
+people_training,Weiterbildung & Qualifikationsniveau erhöhen,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie / Review,hoch,"Ramp-up (Zeitverzögerung), Trainingsintensität (Stunden), Pass-through Löhne, reduzierter Firmenertrag (Deadweight), zusätzlicher Retention-Effekt",Personalkosten,"q=qualificationLevel (default 0.5); p=0.17 - q*(0.17-0.004); share=MIN(trainingIntensityHours/40,1); revenue * p * share * f","Die Formel schätzt einen Produktivitätseffekt auf den Umsatz, abhängig vom Qualifikationsniveau. Je niedriger das Qualifikationsniveau, desto höher der potenzielle Hebel. Zusätzlich wird berücksichtigt, wie intensiv trainiert wird (Trainingstunden als Anteil von 40 Stunden, gedeckelt auf 100 Prozent). Ergebnis ist der jährliche Umsatz-/Produktivitätsgewinn, skaliert mit f.",study_based,revenue; qualificationLevel; trainingIntensityHours; f,qualificationLevel,0.0,40.0,1.0,h,5,0.7,1.3,"Training wirkt, aber Timing/Pass-through streut",Kann Fluktuation indirekt beeinflussen (Doppelzählung prüfen).,mid,9,9,none,"Primary: Konings & Putseys (2025) Small Business Economics: On-the-job training subsidies in Flemish SMEs (DiD)
+Secondary: Martins (2021) IZA DP 14153: ESF training grants (DiD) – timing/lag and long-run effects
+Secondary: Schwarz, Du & Nduka (2025) British Journal of Industrial Relations: staff vs. manager training; expenditure > coverage; interaction effects
+Context: Dong, Hyslop & Kawaguchi (2022) UTMD-028: training, productivity and wages (wage compression)
+Meta evidence (optional): Garavan et al. (2021) Human Resource Management Journal: meta-analysis training and organizational performance",Primary: Konings & Putseys (2025) Small Business Economics: On-the-job training subsidies in Flemish SMEs (DiD),existing_measure,,
+people_employer_brand,"Attraktivität als Arbeitgeber (Employer Branding, ESG)","Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",Talente sichern,S,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie / Review,hoch,,,,,tbd,,impactLevel,0.0,10.0,1.0,Index (0-10),"Monetarisierung festlegen (z.B. recruitingCost, timeToHire, wagePremium, turnoverImpact)",0.5,1.5,"Markt-/Signalwirkung, hohe Kontextabhängigkeit",Überschneidung mit Zufriedenheit/Fluktuation wahrscheinlich.,mid,9,9,multiplier,University of Oxford (Wellbeing Research Centre): Workplace Wellbeing and Firm Performance (Working Paper),https://wellbeing.hmc.ox.ac.uk/wp-content/uploads/2023/11/2304-WP-Workplace-Wellbeing-and-Firm-Performance-DOI-2024.pdf,existing_measure,TODO (Formel fehlt),Formel/Monetarisierung ist noch tbd. Bis dahin nur Platzhalter.
+finance_wacc,ESG-Finanzierungseffekt (WACC-Reduktion),"Finanzierungs-/Valuation-Effekt träge, Signalwirkung/Vertrauen 2-5 Jahre. Finanzierungs-/Valuation-Kanal benötigt belastbare Offenlegung/Proof",Kapitalkosten optimieren,G,Kapitalzugang und Finanzierungsoptimierung,Studienbasierte Werthebelmaßnahme,Institution,hoch,,Finanzierungsvolumen,"IF(!effectiveHasReport OR reportQualityLevel='internal',0, capitalCosts * ((bps*(esgDelta/100))/100) * (f*1.10*fKMU)); where bps=24 if reportQuality>=0.6 else 11; fKMU: employees<=49?0.75:<=249?0.85:1; effectiveHasReport=hasSustainabilityReport OR complianceToggle","Die Formel schätzt eine Reduktion der Finanzierungskosten durch ESG-Verbesserung (esgDelta). Sie nutzt einen Zinsreduktionseffekt (in Basispunkten pro +10 ESG-Punkte), der stärker wird, wenn ein Bericht mit ausreichender Qualität vorhanden ist. Zusätzlich gibt es konservative Anpassungen für Region (DACH) und Unternehmensgröße (KMU-Faktor). Ergebnis ist: Finanzierungsvolumen (capitalCosts) * Zinsreduktion, skaliert mit f und den Zusatzfaktoren.",study_based,capitalCosts; esgDelta; hasSustainabilityReport; reportQualityLevel; employees; f; complianceToggle,esgDelta,0.0,100.0,1.0,%,"bps: 24 bei reportQuality>=0,6 sonst 11. fKMU: <=49:0,75; <=249:0,85; sonst 1,0. Regionfaktor 1,10 (DACH).",0.5,1.5,Finanzierungs-/Spread-Effekt bank- und branchenabhängig,Überschneidung mit Green Loan Interest Advantage.,long,18,30,required,Kapitalkosten ↓ (ESG‑Rating‑Delta): Eliwa/Gregoriou/Paterson (2019) + Hübel/Scholz (2019) + MSCI (2024): ESG Ratings & Cost of Capital,https://www.msci.com/research-and-insights/paper/msci-esg-ratings-and-cost-of-capital,existing_measure,,
+finance_reporting,Nachhaltigkeitsbericht (Qualität & Historie),"Reporting-Aufwand sofort, Nutzen über Signalwirkung/Lernkurve mittel-/langfristig. Maßnahme ist Reporting selbst (Enabler), keine zusätzliche Reporting-Abhängigkeit",Kapitalkosten optimieren Unternehmenswert maximieren,G,Nachfolgeregelung und Unternehmenswertsteigerung,Studienbasierte Werthebelmaßnahme,Primärstudie / Institution,hoch,,Finanzierung + EBIT,"IF(!hasSustainabilityReport,0, MAX(0, capitalCosts*0.002*effectFactor + revenue*0.005*effectFactor - MIN(revenue*0.001,50000))); effectFactor = MIN(yearsSinceFirstReport/5,1) * (reportQualityLevel/100) * kmuBonus * f; q in {internal:20, standard:50, professional:90}; kmuBonus: employees<=50?1.5:<=250?1.2:1","Die Formel setzt den Bericht als Investition mit erwarteter Wirkung an: Mit mehr Jahren seit Erstbericht steigt der Effekt bis zu einem Maximum (Zeitfaktor bis 5 Jahre). Die Wirkung wird zusätzlich über Berichtsqualität und einen KMU-Bonus verstärkt. Monetarisiert wird das als Mischung aus
+
+WACC-/Kapitalkosteneinsparung (kleiner bps-Effekt auf capitalCosts)
+
+leichter EBIT-/Performance-Gewinn (kleiner Prozentanteil auf revenue)
+Minus Berichtskosten (0,1 Prozent vom Umsatz, gedeckelt auf 50k).
+Ergebnis ist ein konservativer jährlicher Nettonutzen, niemals negativ.",study_based,hasSustainabilityReport; yearsSinceFirstReport; reportQualityLevel; employees; capitalCosts; revenue; f,reportQualityLevel,0.0,100.0,5.0,%,"q: internal 0,2; standard 0,5; professional 0,9. cost=0,1% Umsatz capped 50.000. kmuBonus: <=50:1,5; <=250:1,2; sonst 1,0.",0.6,1.4,"Signalwirkung + Kostenschätzung, mittlere Streuung",Überschneidung mit finance_wacc (gating/Abgrenzung).,mixed,0,30,none,MSCI (2024): ESG Ratings & Cost of Capital. Ergänzend: World Economic Forum (2025): Why ESG initiatives need a solid economic foundation. Ergänzend: Majid/Garrido (Eco‑Efficiency...),https://www.msci.com/research-and-insights/paper/msci-esg-ratings-and-cost-of-capital,existing_measure,,
+esg_maturity_proxy,Verbesserung ESG-Reifegrad,"Finanzierungs-/Valuation-Effekt träge, Signalwirkung/Vertrauen 2-5 Jahre. Finanzierungs-/Valuation-Kanal benötigt belastbare Offenlegung/Proof","Kapitalkosten optimieren, Unternehmenswert maximieren",G,Zukunftsrisiken- und -chancenradar,Studienbasierte Werthebelmaßnahme,Institution,hoch,,EBITDA,revenue * 0.15 * 0.05 * (esgMaturityLevel/100),"Der ESG-Reifegrad wird als kleiner, breit wirkender Ergebnishebel modelliert, indem eine moderate Margenverbesserung (5 Prozent der operativen Marge) proportional zur ESG-Reife auf den Umsatz angewendet wird.",proxy_based,revenue; esgMaturityLevel,esgMaturityLevel,0.0,100.0,5.0,%,Proxy: 15% Marge und 5% Margen-Uplift. Validierung im Neubau empfohlen.,0.5,1.5,Proxy (breiter Effekt ohne direkte Kausalstudie),Hohe Überschneidung mit anderen Wirkkanälen (nur als Zusatz-/Benchmark nutzen).,long,18,30,required,MSCI (2024): ESG Ratings and Cost of Capital (als Proxy für Reifegrad/Ratingsignal),https://www.msci.com/research-and-insights/paper/msci-esg-ratings-and-cost-of-capital,existing_measure,,
+risk_supply_chain,"Reduktion Lieferkettenrisiko (Probabilität × Schaden), ESG-Monitoring & Audits bei Lieferanten","Risikoreduktion zeigt sich über Zeit (Eintrittswahrscheinlichkeit/Schaden), 1-4 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Lieferketten stabilisieren,G,Lieferkettenresilienz und -optimierung,Studienbasierte Werthebelmaßnahme,Branchen- / Beratungsstudie,mittel,,Individuelle Risikokosten,"IF(!isSupplyChainRelevant OR riskCost=0 OR deltaRiskProb=0,0, riskCost * deltaRiskProb * mActivity * mVisibility * f)","Die Formel rechnet nur, wenn Lieferkette als relevant markiert ist. Dann: Risikokosten pro Jahr (riskCost) * Reduktion der Eintrittswahrscheinlichkeit (deltaRiskProb). Das wird zusätzlich mit zwei Multiplikatoren verstärkt/abgeschwächt:
+
+Aktivitätsgrad (mActivity)
+
+Sichtbarkeit/Transparenz (mVisibility)
+Ergebnis ist die erwartete jährliche Risikokostenreduktion, skaliert mit f.",risk_expected_loss,isSupplyChainRelevant; riskCost; deltaRiskProb; mActivity; mVisibility; f,deltaRiskProb,0.0,50.0,5.0,%,,0.6,1.4,Expected-loss Parameter (Risiko-Kosten & Probabilität) schätzintensiv,,long,12,18,none,EcoVadis & Accenture – Sustainable Procurement Barometer 2024 (Audit/Transparenz Multiplikator). BSR (2016) Beyond Monitoring: A New Vision for Sustainable Supply Chains. Exeter University ESG Risk Study (2023/2024). Garrido-Ruso et al. (2024) Does ESG implementation influence performance and risk in SMEs? UNEP/IEA/OECD (2015) Accelerating Energy Efficiency in SMEs (indirekte Evidenz zu materials efficiency / practices).,"Ordner mit Studien ""Lieferketten""",existing_measure,,
+risk_compliance,Reduktion Compliance- & Reputationsrisiken,"Risikoreduktion zeigt sich über Zeit (Eintrittswahrscheinlichkeit/Schaden), 1-4 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Unternehmenswert maximieren,G,Zukunftsrisiken- und -chancenradar,Studienbasierte Werthebelmaßnahme,Branchen- / Beratungsstudie,mittel,,Umsatz,120000 * complianceRiskLevel * 0.1 * f,Die Formel modelliert vermiedene Straf-/Schadenskosten sehr konservativ als: 120.000 EUR * Risiko-Level * 10 Prozent. Das Risiko-Level ist ein Eingabeparameter (wie hoch das aktuelle Compliance-Risiko eingeschätzt wird). Ergebnis wird mit f skaliert.,benchmark_based,complianceRiskLevel; f,complianceRiskLevel,0.0,100.0,10.0,%,"Base=120.000 EUR; Faktor=0,10 (sehr konservativ).",0.5,1.5,"Heuristik/Benchmark, hohe Unsicherheit",,long,12,18,none,"Frischknecht, Deloitte, EFRAG (Details siehe Worksheet 'Compliance')",Frischknecht,existing_measure,,
+value_equity_story,ESG als Bestandteil der Equity Story,"Finanzierungs-/Valuation-Effekt träge, Signalwirkung/Vertrauen 2-5 Jahre. Finanzierungs-/Valuation-Kanal benötigt belastbare Offenlegung/Proof",Unternehmenswert maximieren,G,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Primärstudie / Institution,hoch,,,,,tbd,,impactLevel,0.0,10.0,1.0,Index (0-10),Monetarisierung definieren (z.B. valuation multiple / WACC / pipeline win-rate).,0.5,1.5,"Bewertungs-/Story-Kanal, schwer zu monetarisieren",,long,18,30,required,MSCI (2024): ESG Ratings and Cost of Capital (valuation channel via WACC/DCF),https://www.msci.com/research-and-insights/paper/msci-esg-ratings-and-cost-of-capital,existing_measure,TODO (Formel fehlt),Formel/Monetarisierung ist noch tbd. Bis dahin nur Platzhalter.
+ops_energy_eff,Energieeffizienz steigern,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Primärstudie / Institution,hoch,,Energiekosten,energyCosts * deltaEnergyEff * f,"Ganz direkt: Energiekosten * prozentuale Einsparung (deltaEnergyEff). Ergebnis ist die jährliche Energiekostenreduktion, skaliert mit f.",operational,energyCosts; deltaEnergyEff; f,deltaEnergyEff,0.0,30.0,1.0,%,,0.9,1.1,"Direkte Kosten-Differenzrechnung, relativ deterministisch",,short,2,5,none,"Schützenhofer (2021): Overcoming the efficiency gap (Energy management, AT) + Ketenci (2024): Advancing energy efficiency in SMEs",Schützenhofer,existing_measure,,
+ops_energy_tech,LED / technische Effizienzmaßnahmen / EMS,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Primärstudie / Institution,hoch,,Energiekosten,"energyCosts * deltaEnergyEff * f. Hinweis: LED/technische Einzelmaßnahmen sind im Rechner nicht separat, sondern als Teil von 'energy' (deltaEnergyEff).",,operational,energyCosts; deltaEnergyEff; f,deltaEnergyEff,0.0,30.0,1.0,%,Hinweis: Im Neubau ggf. als eigene Sub-Measure mit separatem deltaLED.,0.9,1.1,Direkte Kosten-Differenzrechnung (wie Energieeffizienz),"Kann mit Energieeffizienz doppelt zählen, wenn beide aktiv sind.",short,2,5,none,IEA (2014): Capturing the Multiple Benefits of Energy Efficiency (Multiple Benefits),"IEA: Capturing the multiple benefits
+
+",existing_measure,,
+ops_material_eff,Materialeffizienz / Kreislaufwirtschaft,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Sekundärquelle,niedrig,,Materialkosten,materialCosts * deltaMatEff * f,"Analog zur Energie: Materialkosten * prozentuale Einsparung (deltaMatEff). Ergebnis ist die jährliche Materialkosteneinsparung, skaliert mit f.",operational,materialCosts; deltaMatEff; f,deltaMatEff,0.0,20.0,1.0,%,,0.75,1.25,"Direkte Kostenrechnung, aber Evidenz/Umsetzung schwächer",,short,2,5,none,"Majid et al. (2023) Sustainability 15(9465) + Triguero/Moreno-Mondéjar/Cuerva (2020) Energy Efficiency 13, 1329–1351",Majid_Garrido_Eco-Efﬁciency Environmental and Sustainable Innovation in,existing_measure,,
+risk_greenwashing,Greenwashing Prevention,"Risikoreduktion zeigt sich über Zeit (Eintrittswahrscheinlichkeit/Schaden), 1-4 Jahre. Wirkt nur, wenn ESG aktiv kommuniziert/Claims gemacht werden",Risikokosten senken,G,Zukunftsrisiken- und -chancenradar,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie / Review,hoch,,,,,tbd,,impactLevel,0.0,10.0,1.0,Index (0-10),"Schadenlogik definieren (z.B. dispute cost, lost sales, legal cost).",0.5,1.5,Reputations-/Vertrauensrisiko schwer zu monetarisieren,,long,12,18,conditional,Is greenwashing impacting on green brand trust and purchase intentions? Mediating role of environmental knowledge,,existing_measure,TODO (Formel fehlt),Formel/Monetarisierung ist noch tbd. Bis dahin nur Platzhalter.
+revenue_retention,Kundenbindung durch Nachhaltigkeit,"Default: mittelfristiger Wirkungseintritt. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",Umsatzchancen erschließen,S,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie / Review,mittel,,Gewinn (EBIT),"baseProfit=MAX(0,baseProfit); pp=CLAMP(deltaRetention,0..0.05); upliftMid=baseProfit*(pp/0.05)*0.60; result=upliftMid * f * 0.42","Die Formel nimmt den EBIT (baseProfit) als Basis und rechnet einen konservativen Gewinnhebel aus einer Retention-Verbesserung (gedeckelt auf 5 Prozentpunkte). Es wird bewusst nur das untere Ende eines bekannten Intervalls verwendet (25 Prozent Gewinnplus bei 5pp) und für Nicht-Subscription-Modelle nochmal reduziert (Sektor-Faktor). Ergebnis ist jährlicher EBIT-Uplift, skaliert mit f.",study_based,baseProfit; deltaRetention; f,deltaRetention,0.0,5.0,0.5,%,"Clamp ΔRetention 0..0,05. Modell nutzt konservativen Uplift und Faktor 0,42.",0.6,1.4,CLV/Retention-Kanal stark modell- und sektorabhängig,,mid,9,9,multiplier,"Reichheld (Harvard Business School Press): Loyalty Rules! (Auszug im Upload): ""+5 pp Retention => +25% bis +95% Gewinn"" (CLV-Mechanik). Ergänzend: Reichheld & Sasser (HBR 1990) ""Zero Defections: Quality Comes to Services""; Schefter & Reichheld (HBR 2000) ""E-Loyalty"".",Reichheld,existing_measure,,
+ops_energy_cobenefit,Energieeffizienz – Co-Benefits (IEA),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Primärstudie / Institution,hoch,NEB-Faktor / Mehrfachnutzen jenseits Energiekosten,Energiekosten,energyCosts * deltaEnergyEff * f. Hinweis: Co-Benefits/Mehrfachnutzen ist in measures.ts nicht als separate Formel abgebildet (hier nur Energiekosteneffekt).,,operational,energyCosts; deltaEnergyEff; f,deltaEnergyEff,0.0,30.0,1.0,%,Co-Benefits nicht separat monetarisiert (nur Energiekostenteil).,0.9,1.1,"Direkte Kostenrechnung, Co-Benefits als Info","Keine eigene Wirkung addieren, sonst Doppelzählung.",short,2,5,none,IEA (2014/2015): Capturing the Multiple Benefits of Energy Efficiency (Multiple Benefits / NEB-Faktor > 1),https://www.iea.org/reports/multiple-benefits-of-energy-efficiency-2015,existing_measure,,
+ops_sustainable_procurement,"Nachhaltige Beschaffung – Einkaufskosten ↓, Umsatz ↑","Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken Umsatzchancen erschließen,G,Lieferkettenresilienz und -optimierung,Studienbasierte Werthebelmaßnahme,Branchen- / Beratungsstudie,mittel,"r_savings (direkte/indirekte Warengruppen), Uplift durch Integration, Umsatz-/TCO-Hebel über ESG-Top-Performance in Procurement",,n/a (keine passende Measure-ID in measures.ts gefunden),,tbd,,TODO,,,,,"Neubau: r_savings (Warengruppen), integrationFactor, ggf. revenueUplift. Inputs definieren.",0.6,1.4,Procurement-Hebel stark kontextabhängig,,short,2,5,none,EcoVadis & Accenture – Sustainable Procurement Barometer 2024. McKinsey (2021) Buying into a more sustainable value chain. CDP/HSBC (2023/24) Strengthening the Chain. IEA/UNEP (2015/2016) Accelerating Energy Efficiency in SMEs.,EcoVadis Sustainable Procurement,existing_measure,TODO (manuell prüfen),Konnte keinen sauberen Single-Slider ableiten. Bitte Input-Variable definieren oder Formel konsolidieren.
+ops_print_optimization,"Optimierung der Büro-Druckinfrastruktur (Zentralisierung, Pull Printing, Duplex-Default)","Schneller OpEx-Hebel (Standardisierung, weniger Geräte, Secure Release). CO2 wirkt primär über Papier (Duplex/Pull Print), sekundär über Strom. Umsetzung typischerweise in <6 Monaten möglich.",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Peer-reviewed Studie,hoch,Duplex-Default reduziert Papierverbrauch im Feldexperiment um ca. 15%. Ergänzend: Pull Printing reduziert nicht abgeholte Jobs; Flottenkonsolidierung senkt Print-TCO durch weniger Geräte/Serviceaufwand.,Druckkosten (EUR/Jahr) + Druckvolumen (Seiten/Jahr),"EUR_Saving = printCosts * r_total * f
+CO2_Saving = (SheetsSaved * EF_paper_g/1e6) + (kWhSaved * EF_el_kg/1000)","1) Kosten: r_total abhängig von Ausgangslage (viele Arbeitsplatzdrucker / gemischt / bereits zentral). f = Implementierungs-/Akzeptanzfaktor.
+2) Papier (Scope 3): Sheets = pages*(1 - duplexShare/2). Duplex-Default senkt Sheets; Pull Printing senkt zusätzlich nicht gedruckte Jobs.
+3) Strom (Scope 2): optional, wenn kWh oder TEC/Device bekannt.",operational,FTE; pagesYear(optional); printCosts; printerLandscape; duplexShare(optional); EF_paper_g(optional); kWhSaved(optional); EF_el_kg(optional); f,r_total,0.0,30.0,1.0,%,"Wenn pagesYear fehlt: pagesYear = FTE*6000.
+Landscape→r_total (Base): viele Arbeitsplatzdrucker 0,25; gemischt 0,18; bereits zentral 0,10.
+Duplex-Default: 0,15 Papier-Reduktion (Low 0,10 / High 0,20).
+Pull Printing: 0,02 Job-Reduktion (Low 0,01 / High 0,05).
+Wenn duplexShare fehlt: 0,30.
+f default 1,0.",0.6,1.4,Korridor für r_total/Faktoren: konservativ. Peer-reviewed Default-Effekt (Duplex) + Praxis-Case (Konsolidierung) + Pull-Print Case für nicht abgeholte Jobs.,"Nicht doppelt zählen mit ops_energy_eff (Strom) oder ops_sustainable_procurement (Papierpreis), falls diese Effekte bereits in printCosts/CO2 enthalten sind. Bei separater Kostenaufteilung sauber abgrenzen.",short,2,4,none,Egebark & Ekström (2016): Can Indifference Make the World Greener? (Duplex-Default Feldexperiment),https://doi.org/10.1016/j.jpubeco.2016.04.004,existing_measure,,
+finance_green_loan,Green Loan Interest Advantage,"Finanzierungs-/Valuation-Effekt träge, Signalwirkung/Vertrauen 2-5 Jahre. Finanzierungs-/Valuation-Kanal benötigt belastbare Offenlegung/Proof",Finanzierungskosten senken,G,Kapitalzugang und Finanzierungsoptimierung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,Direkte Zinsersparnis auf Fremdkapital,Kreditvolumen,Zinsersparnis = Kreditvolumen * (interestAdvantage_pct/100),"Die Formel berechnet die jährliche Zinsersparnis aus einem geringeren Kreditaufschlag. Studien zeigen, dass eine Verbesserung der ESG-Performance zu durchschnittlich 10,95 Basispunkten niedrigeren Loan Spreads führt. Dieser Effekt wird direkt auf das ausstehende Kreditvolumen angewendet.",study_based,loanVolume,interestAdvantage_pct,0.05,0.75,0.01,%,"Default 0,1095% (=10,95 bps) auf Kreditvolumen. Ursprünglich in bps; umgestellt auf % (1 bps = 0,01%).",0.7,1.3,"Spread-Effekt robust, aber bankabhängig",Überschneidung mit finance_wacc.,long,18,30,required,Corporate sustainability performance and bank loan pricing,Kölbel et al,existing_measure,Vorschlag (single slider),"Formel aktuell: loanVolume * 0.001095 (≈10,95 bps). Slider steuert bps; Berechnung: loanVolume * (bps/10000)."
+revenue_b2b_premium,B2B Green Price Premium,"Default: mittelfristiger Wirkungseintritt. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",Umsatz steigern,E,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,Preisaufschläge bei nachhaltigem Umsatz,,Green_Premium_Low = Nachhaltiger_Umsatz * 0.0153Green_Premium_High = Nachhaltiger_Umsatz * 0.0259,"Die Formel schätzt den zusätzlichen Umsatz durch einen nachweisbaren Preisaufschlag im B2B-Geschäft. Einkäufer akzeptieren laut Studien höhere Preise, wenn Nachhaltigkeit vertraglich oder durch Zertifikate abgesichert ist. Der Prozentsatz wird nur auf den Umsatzanteil angewendet, der diese Kriterien erfüllt. (Standards, Zertifizierung).",study_based,sustainableRevenue,pricePremium_pct,1.5,2.6,0.1,%,"Low=1,53%; High=2,59%; Mid=2,06% als Baseline.",0.7427,1.2573,Studienkorridor direkt (low/high) abgebildet,,mid,9,9,multiplier,Purchasing Managers’ Willingness to Pay for Attributes that Constitute Sustainability,Göbel et al,existing_measure,Vorschlag (single slider),"Formel gibt Bandbreite 1,53%..2,59%. Slider setzt Premium in % vom sustainableRevenue."
+asset_brown_discount,Real Estate Brown Discount Avoidance,"Finanzierungs-/Valuation-Effekt träge, Signalwirkung/Vertrauen 2-5 Jahre. Finanzierungs-/Valuation-Kanal benötigt belastbare Offenlegung/Proof",Vermögenswerte sichern,E,Nachfolgeregelung und Unternehmenswertsteigerung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,Vermeidung von Bewertungsabschlägen bei Immobilien,,Wertschutz = Immobilienwert * 0.16(konservativ: * 0.10),"Die Formel quantifiziert den Wertunterschied zwischen nachhaltigen und nicht-nachhaltigen Immobilien. Empirische Studien zeigen, dass „grüne“ Gebäude im Markt signifikant höhere Verkaufspreise erzielen. Der Faktor bildet den vermiedenen Wertabschlag durch ESG-Qualität ab.",benchmark_based,realEstateValue,valuePreservation_pct,0.0,16.0,1.0,%,Baseline konservativ 10% (Literaturwert bis 16%).,0.8,1.6,Bewertungseffekt markt- und objektspezifisch,,long,18,30,required,Doing Well by Doing Good? Green Office Buildings,"Eichholtz, Kok, Quigley",existing_measure,Vorschlag (single slider),"Formeltext: Immobilienwert * 0,16 (konservativ 0,10). Slider = vermiedener Discount (0..16%)."
+risk_insurance_premium,Insurance Premium Reduction (Resilience Credit),"Risikoreduktion zeigt sich über Zeit (Eintrittswahrscheinlichkeit/Schaden), 1-4 Jahre. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",Risikokosten senken,G,Zukunftsrisiken- und -chancenradar,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,Vertraglich definierte Versicherungsprämienreduktion,,Versicherungsersparnis = Versicherungsprämie * 0.05(optional konservativ: * 0.3),Die Formel berechnet die jährliche Prämienersparnis durch versicherungsseitig anerkannte Resilienzmaßnahmen. Der Prozentsatz entspricht einer vertraglich festgelegten Prämiengutschrift und wird direkt auf die bestehende Versicherungsprämie angewendet.,benchmark_based,insurancePremium,premiumReduction_pct,0.0,10.0,0.5,%,Baseline 5% (vertraglich/anbieterabhängig).,0.6,1.2,Versicherungsanbieter- und Vertragsabhängigkeit,,long,12,18,multiplier,"Palmieri, Miani & Mantovani (2024)
+""Insurance Firms and ESG Policies: The Effect on Default Risk""","Palmieri, Miani",existing_measure,Vorschlag (single slider),"Formeltext: insurancePremium * 0,05. Slider = Reduktion der Prämie in % (0..10%)."
+hotel_radiator_control,"Intelligente Heizkoerpersteuerung (Hotel, PMS/Belegung)","Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Energiekosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Sekundärquelle (Vendor),mittel,Energieeinsparung über occupancy-/PMS-basierte Heizkörpersteuerung; konservativer Parameterbereich empfohlen,"energyCosts (jährliche Energiekosten)
+
+deltaRadiatorControl (angenommene Einsparquote durch Steuerung, z.B. 0,20–0,28)
+
+f (Szenario- oder Branchenfaktor)","(s:any,f=1)=> Math.max(0, s.energyCosts * s.deltaRadiatorControl * f)",Die Formel berechnet die jährliche Kosteneinsparung als Anteil der aktuellen Energiekosten. deltaRadiatorControl bildet die erwartete prozentuale Reduktion durch last- und belegungsabhängige Steuerung ab. Der Faktor f dient zur Szenario- oder Branchenanpassung. Negative Effekte werden ausgeschlossen.,operational,energyCosts; deltaRadiatorControl; f,deltaRadiatorControl,0.0,30.0,1.0,%,"deltaRadiatorControl Empfehlung 0,20–0,28.",0.75,1.25,"Vendor/Sekundärquelle, Streuung in Praxis hoch",,short,2,5,none,Betterspace Messstudien (verweist auf Fraunhofer IEE Messstudie),Fraunhofer,existing_measure,,
+hotel_heat_recovery_dhw,Waermerueckgewinnung aus Chillern fuer Warmwasser (DHW),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Energiekosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Peer-reviewed Studie,hoch,Reduktion Hilfsheizung/aux heating (bis ~75% im Studiensetting); Klimakontext beachten,"auxHeatingCosts (Energiekosten der Hilfsheizung für Warmwasser)
+
+deltaAuxHeatingReduction (Reduktionsquote durch Wärmerückgewinnung)
+
+f (Klimafaktor / Szenarioanpassung)","(s:any,f=1)=> Math.max(0, s.auxHeatingCosts * s.deltaAuxHeatingReduction * f)","Die Einsparung ergibt sich aus den Kosten der Hilfsheizung für Warmwasser, multipliziert mit der Reduktionsquote durch Wärmerückgewinnung. Bewusst wird nur auxHeatingCosts angesetzt, da nicht der gesamte Energieverbrauch betroffen ist. f erlaubt eine konservative Anpassung an Klima und Nutzung.",operational,auxHeatingCosts; deltaAuxHeatingReduction; f,deltaAuxHeatingReduction,0.0,30.0,1.0,%,,0.85,1.15,"Technisch messbar, aber klima-/nutzungsabhängig",,short,2,5,none,Valdivia Nodal et al. (2025) Algorithms: Optimized DHW strategy with central cooling,Valdivia,existing_measure,,
+hotel_deep_retrofit,Deep-Retrofit Richtung (nahezu) Zero Energy Hotel (neZEH Ergebnisbasis),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Energiekosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Projekt-/Programmquelle,mittel,"Langfristige Energie-/Primärenergie-Reduktion (Ø ~62% berichtet); Capex hoch, daher eher Long-term Maßnahme","energyCosts (gesamte jährliche Energiekosten)
+
+deltaDeepRetrofit (langfristige Einsparquote, z.B. ~0,6)
+
+f (Szenariofaktor, z.B. konservativ vs. ambitioniert)","(s:any,f=1)=> Math.max(0, s.energyCosts * s.deltaDeepRetrofit * f)","Die Formel setzt eine prozentuale Reduktion der gesamten Energiekosten an, basierend auf einem umfassenden energetischen Retrofit. deltaDeepRetrofit repräsentiert den langfristigen Einsparanteil. Die Maßnahme ist Capex-intensiv, aber klar über Energieeinsparungen quantifizierbar.",operational,energyCosts; deltaDeepRetrofit; f,deltaDeepRetrofit,0.0,80.0,5.0,%,"deltaDeepRetrofit Richtwert ~0,60 (langfristig).",0.7,1.3,"Programmwerte, Gebäude-/Klimakontext",,short,2,5,none,neZEH Ergebnisse (ESPON Peer Learning Workshop 2022),Espon Plw,existing_measure,,
+hotel_food_waste,Food-Waste-Reduktion (Programm + Monitoring),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Wareneinsatz senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Institution / NGO,mittel,Einsparung über foodWasteCost * Reduktion; ROI 1:14 als Plausibilitätscheck für Invest,"foodWasteCost (jährliche Kosten für Lebensmittelabfälle)
+
+deltaFoodWasteReduction (Reduktionsquote durch Maßnahmen)
+
+f (Umsetzungs- / Szenariofaktor)","(s:any,f=1)=> Math.max(0, s.foodWasteCost * s.deltaFoodWasteReduction * f)","Die Einsparung wird direkt aus den heutigen Kosten für Lebensmittelabfälle und der angenommenen Reduktionsquote berechnet. Die bekannte hohe ROI-Relation dient nicht der Berechnung selbst, sondern der Plausibilisierung von Investitionen. f erlaubt Szenarien.",operational,foodWasteCost; deltaFoodWasteReduction; f,deltaFoodWasteReduction,0.0,50.0,1.0,%,,0.8,1.2,Umsetzungs-/Monitoring-Qualität beeinflusst Ergebnis,,short,2,5,none,WRAP: ROI evidence (Verweis auf Champions 12.3) für Hospitality & Food Service,Champion123,existing_measure,,
+hotel_eco_cert_premium,Oeko-Zertifizierung: Profit-Effekt ueber Preis-/Revenue-Premium,"Default: mittelfristiger Wirkungseintritt. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",Umsatz steigern,E,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie (Entry/Abstract),mittel,Premium nicht konsistent; im Rechner als Bandbreite + Abzug Zertifizierungskosten modellieren,"baseProfit (aktueller Jahresgewinn, z.B. EBIT)
+
+deltaEcoPremium (angenommenes Gewinn- oder Umsatzpremium)
+
+ecoCertAnnualCost (jährliche Kosten der Zertifizierung)
+
+f (Szenariofaktor)","(s:any,f=1)=> Math.max(0, (s.baseProfit * s.deltaEcoPremium - s.ecoCertAnnualCost) * f)",Die Formel modelliert ein zusätzliches Gewinnpotenzial als Anteil des Basisgewinns durch ein angenommenes Preis- oder Nachfrage-Premium. Die laufenden Zertifizierungskosten werden direkt abgezogen. Das Premium ist bewusst ein variabler Input und kein fixer Default.,benchmark_based,baseProfit; deltaEcoPremium; ecoCertAnnualCost; f,deltaEcoPremium,0.0,10.0,0.5,%,,0.5,1.5,"Premium nicht konsistent, hohe Streuung",Überschneidung mit WTP/Premium-Maßnahmen.,mid,9,9,multiplier,Green premiums: assessing the revenue impact of eco-certification in the hospitality sector,Arbelo A,existing_measure,,
+hotel_wtp_premium,"Zahlungsbereitschaft fuer ""Green Hotel"" als Input fuer Premium-Szenarien",Default: mittelfristiger Wirkungseintritt. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär,Umsatz steigern,E,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed Review (SLR),hoch,SLR betont heterogene WTP; gut für Low/Base/High Premium-Szenarien,"baseProfit (aktueller Jahresgewinn)
+
+deltaWTPDrivenPremium (aus WTP abgeleitete Premium-Annahme)
+
+f (Low/Base/High-Szenario)","(s:any,f=1)=> Math.max(0, s.baseProfit * s.deltaWTPDrivenPremium * f)","Hier wird ein alternatives oder ergänzendes Premium auf den Basisgewinn angesetzt, das aus empirisch beobachteter Zahlungsbereitschaft abgeleitet wird. Die Literatur zeigt breite Streuungen, daher ist deltaWTPDrivenPremium als Szenarioparameter ausgelegt.",benchmark_based,baseProfit; deltaWTPDrivenPremium; f,deltaWTPDrivenPremium,0.0,10.0,0.5,%,,0.5,1.5,Literatur zeigt breite Streuung der WTP,Überschneidung mit Öko-Zertifizierung Premium.,mid,9,9,none,Damigos (2023) Sustainability: Systematic Literature Review zu WTP für Green Hotels,Damigos,existing_measure,,
+hotel_green_hrm_turnover,Green HRM: geringere Fluktuation (Kosteneffekt),"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,β stützt Richtung/relative Stärke; ΔTurnoverRate bleibt Business-Annahme für ROI,"employees (Anzahl Mitarbeitende)
+
+deltaTurnoverRate (angenommene Reduktion der Fluktuationsrate)
+
+avgCostPerQuit (Kosten pro Abgang, Default z.B. 15.000 EUR)
+
+f (Implementierungs- / Szenariofaktor)","(s:any,f=1)=> Math.max(0, s.employees * s.deltaTurnoverRate * (s.avgCostPerQuit ?? 15000) * f)","Die Einsparung ergibt sich aus der reduzierten Anzahl von Abgängen, berechnet als Mitarbeiterzahl mal angenommene Senkung der Fluktuationsrate. Diese wird mit durchschnittlichen Kosten pro Kündigung multipliziert. Studien stützen die Wirkungsrichtung, nicht die exakte Höhe der Reduktion.",benchmark_based,employees; deltaTurnoverRate; avgCostPerQuit(optional); f,deltaTurnoverRate,-10.0,0.0,0.5,%,avgCostPerQuit=15.000 EUR,0.6,1.4,"ΔTurnover bleibt Business-Annahme, Kosten je Abgang variieren",Doppelzählung mit allgemeiner Fluktuationsmaßnahme.,mid,9,9,none,Hassanein et al. (2024) Sustainability: GHRM -> Employee Retention (β=0.321),Hassanein,existing_measure,,
+hotel_green_leadership_turnover,Green Leadership: geringere Fluktuation (Kosteneffekt),"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,S,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Peer-reviewed Studie,hoch,β stützt Richtung/relative Stärke; ΔTurnoverRate bleibt Business-Annahme für ROI,"employees (Anzahl Mitarbeitende)
+
+deltaTurnoverRate (angenommene Reduktion der Fluktuationsrate)
+
+avgCostPerQuit (Kosten pro Abgang, Default z.B. 15.000 EUR)
+
+f (Implementierungs- / Szenariofaktor)","(s:any,f=1)=> Math.max(0, s.employees * s.deltaTurnoverRate * (s.avgCostPerQuit ?? 15000) * f)","Die Logik ist identisch zu Green HRM. Auch hier wird die modellierte Reduktion der Fluktuationsrate mit den Kosten pro Abgang verrechnet. Der empirische Effektparameter belegt die Relevanz des Hebels, die konkrete Prozentreduktion bleibt eine Business-Annahme.",benchmark_based,employees; deltaTurnoverRate; avgCostPerQuit(optional); f,deltaTurnoverRate,-10.0,0.0,0.5,%,avgCostPerQuit=15.000 EUR,0.6,1.4,wie Green HRM,Doppelzählung mit allgemeiner Fluktuationsmaßnahme.,mid,9,9,none,"Elshaer et al. (2025) Administrative Sciences: Green TL -> Retention (β=0.194, p=0.008)",Elshaer et al,existing_measure,,
+hotel_no_cleaning,Freiwilliger Verzicht auf Zimmerreinigung,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Branchenreport,hoch,,"roomNights (Anzahl Nächte/Jahr) · shareNoCleaning (0–1) · costPerCleaning (EUR, Default 6)","(s,f=1)=> s.roomNights * s.shareNoCleaning * (s.costPerCleaning ?? 6) * f","Die Formel berechnet die Einsparung aus der Anzahl der Zimmernächte, bei denen auf Reinigung verzichtet wird. Jede ausgelassene Reinigung spart direkt die variablen Kosten pro Reinigung. shareNoCleaning steuert den Anteil der Nächte ohne Reinigung. f dient als Szenario- oder Umsetzungsfaktor.",operational,roomNights; shareNoCleaning; costPerCleaning(optional); f,shareNoCleaning,0.0,100.0,5.0,%,costPerCleaning=6 EUR,0.95,1.05,"Variable Kosten, sehr deterministisch",,short,2,5,none,Booking.com Sustainable Travel Report 2024. Branchenprogramme Marriott / Accor,https://www.booking.com/sustainabletravel,existing_measure,,
+hotel_linen_reuse,Reduzierter Handtuch- & Bettwäschewechsel (Opt-in),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Branchenstandard / Best-Practice-Leitlinie,hoch,,"roomNights · shareReuseLinen (0–1) · linenCostPerNight (EUR, Default 3)","(s,f=1)=> s.roomNights * s.shareReuseLinen * (s.linenCostPerNight ?? 3) * f",Die Einsparung ergibt sich aus der Anzahl der Übernachtungen mit reduziertem Wäschewechsel multipliziert mit den durchschnittlichen Wäschereikosten pro Nacht. Berücksichtigt werden ausschließlich variable Kosten. Keine Annahmen zu Auslastung oder Nachfrage. f skaliert die tatsächliche Umsetzung.,operational,roomNights; shareReuseLinen; linenCostPerNight(optional); f,shareReuseLinen,0.0,100.0,5.0,%,linenCostPerNight=3 EUR,0.95,1.05,"Variable Kosten, relativ deterministisch",,short,2,5,none,Sustainable Hospitality Alliance. Housekeeping Benchmarks,https://sustainablehospitalityalliance.org/our-work/water-stewardship,existing_measure,,
+hotel_bulk_amenities,Bulk-Spender statt Mini-Amenities,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Internationale Leitlinie / Policy- & Praxisreport (UN),hoch,,roomNights · amenityCostMini (EUR/Nacht) · amenityCostBulk (EUR/Nacht),"(s,f=1)=> s.roomNights * ((s.amenityCostMini ?? 1.2) - (s.amenityCostBulk ?? 0.5)) * f",Die Formel bildet die Kostendifferenz zwischen Einweg-Miniaturen und Bulk-Spendern pro Zimmernacht ab. Die Einsparung entsteht rein aus niedrigeren Stückkosten und entfällt unabhängig vom Gästeverhalten. f erlaubt konservative oder ambitionierte Szenarien.,operational,roomNights; amenityCostMini(optional); amenityCostBulk(optional); f,coverageShare_pct,0.0,100.0,5.0,%,"amenityCostMini=1,2; amenityCostBulk=0,5 EUR/Nacht",0.9,1.1,Stückkosten variieren je Betrieb/Brand,,short,2,5,none,UN Environment. Hotel Amenity & Plastic Reduction,https://www.unep.org/resources/report/single-use-plastics-roadmap-hotels,existing_measure,"Vorschlag (single slider, Formel anpassen)",Formel aktuell nimmt roomNights voll. Besser: roomNights * (coverageShare/100) * (costDiff).
+hotel_breakfast_bulk,Frühstück: Abschaffung von Einwegportionen,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Praxisleitfaden / angewandte Abfall- und Kostenanalyse,hoch,,breakfastGuests (Portionen/Jahr) · costSingleServe (EUR) · costBulkServe (EUR),"(s,f=1)=> s.breakfastGuests * ((s.costSingleServe ?? 0.6) - (s.costBulkServe ?? 0.35)) * f",Hier wird die Differenz der Kosten pro Portion zwischen Einweg- und Bulk-/Mehrweg-Lösungen mit der Anzahl der Frühstücksgäste multipliziert. Die Einsparung basiert ausschließlich auf Einkaufspreisen und Verpackungskosten. f berücksichtigt den tatsächlichen Implementierungsgrad.,operational,breakfastGuests; costSingleServe(optional); costBulkServe(optional); f,coverageShare_pct,0.0,100.0,5.0,%,"costSingleServe=0,6; costBulkServe=0,35 EUR",0.9,1.1,Einkaufspreise variieren,,short,2,5,none,WRAP Hospitality Food & Packaging Waste Guidance,https://wrap.org.uk/resources/guide/hospitality-food-and-packaging-waste,existing_measure,"Vorschlag (single slider, Formel anpassen)",Formel aktuell nimmt breakfastGuests voll. Besser: breakfastGuests * (coverageShare/100) * (costDiff).
+hotel_standby_power,Standby-Stromreduktion in Gästezimmern,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Energiekosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Technischer Referenzreport,hoch,,"rooms · standbyKwhPerRoom (kWh/Jahr, Default 120) · electricityPrice (EUR/kWh)","(s,f=1)=> s.rooms * (s.standbyKwhPerRoom ?? 120) * s.electricityPrice * f",Die Formel berechnet den vermeidbaren Stromverbrauch im Standby-Betrieb pro Zimmer und Jahr. Dieser wird mit dem Strompreis multipliziert. Grundlage sind technisch messbare kWh-Werte. Kein Einfluss auf Komfort oder Auslastung. f dient zur Abbildung unterschiedlicher Umsetzungsniveaus.,operational,rooms; standbyKwhPerRoom(optional); electricityPrice; f,coverageShare_pct,0.0,100.0,5.0,%,standbyKwhPerRoom=120 kWh/Jahr,0.85,1.15,"kWh/Room variiert, technisch aber messbar",,short,2,5,none,IEA. Energy Efficiency in Buildings & Hotels,https://www.iea.org/reports/energy-efficiency-2023,existing_measure,"Vorschlag (single slider, Formel anpassen)",Formel aktuell nimmt rooms voll. Besser: rooms * (coverageShare/100) * standbyKwhPerRoom * electricityPrice.
+wassereffizienz,Wassereffizienz,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,,"Teilweise. 4,40 als fixer “Vollkosten”-Wert ist in der Quelle so nicht sauber belegt (eher eine angenommene Rechengroesse aus Beispielen/Staedtewerten).","Nur als User-Input: Kosten/m3 (Wasser, Abwasser getrennt) vom Kunden eingeben lassen. Einspar-% kann Szenario sein, aber nicht als “allgemeingueltig” ausgeben.","waterCosts (EUR/Jahr, Wasser+Abwasser gesamt) und deltaWaterEff (0..1)","(s:any, f=1) => Math.max(0, (s.waterCosts || 0) * (s.deltaWaterEff || 0) * f)",operational,waterCosts; deltaWaterEff; f,,deltaWaterEff,0.0,30.0,1.0,%,0.9,1.1,Direkte Kostenrechnung. Inputqualität entscheidet.,,ops_water_eff,short,2,5,none,,"VEA-PDF existiert. Im PDF ist “Trinkwasser Mittelwert 1,95 EUR/m3” direkt auffindbar.",existing_measure,,
+gruene_mobilitaet,Gruene Mobilitaet,"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,,"Teilweise. Amortisationssegmente sind plausibel, aber “35-40% Wartung” wirkt sekundaer (GDV/EnBW-Ableitung) und braucht Primärbeleg.","
+Slider mit Orientierung:
+konservativ 5-10 Prozent
+realistisch 10-20 Prozent
+ambitioniert 20-30 Prozent
+
+Klarer Disclaimer: „Benchmark-basiert, abhängig vom Fuhrparkprofil“","
+- fleetCosts (EUR/Jahr, heute)
+- deltaFleetTCO (in Prozent)","(s:any,f=1)=> Math.max(0, (s.fleetCosts||0) * (s.deltaFleetTCO||0) * f)",benchmark_based,fleetCosts; deltaFleetTCO; f,deltaFleetTCO als Slider/Annahme (Benchmark-basiert).,deltaFleetTCO,0.0,20.0,1.0,%,0.7,1.3,"Fuhrparkprofil bestimmt Wirkung, hohe Streuung",,ops_green_mobility,short,2,5,none,,"In der Liste stehen konkrete ADAC-Modellwerte und Amortisationssegmente, aber ich habe sie in dieser Runde nicht bis zur Primaerquelle zeilengetreu gegengeprueft.",existing_measure,Vorschlag (single slider),Formel: fleetCosts * deltaFleetTCO. Slider = TCO-Reduktion in % (positiv als Einsparung).
+arbeitssicherheit,Arbeitssicherheit,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,,"Hoch (als ROI-Faktor, mit sauberer Kommunikation “Durchschnitt/Studienkontext”).",Uebernehmen. Das ist eine der belastbarsten Kennzahlen in der Liste.,Investition in Arbeitssicherheit pro Jahr,"(s:any,f=1)=> Math.max(0, (s.oshPreventionCosts||0) * 2.2 * f)",benchmark_based,oshPreventionCosts; f,"ROI=2,2 (Return on Prevention).",oshPreventionCosts,0.0,200000.0,1000.0,EUR/Jahr,0.8,1.2,"Institutions-Kennzahl, robust aber kontextabhängig",Wenn 'Investition in Arbeitsschutz' genutzt wird: nur eine von beiden.,people_osh_roi,mid,9,9,none,,"DGUV-Report als PDF ist direkt auffindbar. (DGUV Publikationen) Zusaetzlich gibt es eine ISSA-Zusammenfassung, die den ROP=2,2 explizit nennt. (issa.int)",existing_measure,Vorschlag (input absolut),"Formel nutzt oshPreventionCosts * 2,2. Wenn ihr Net-Impact wollt: *1,2 statt *2,2. Slider hier ist Investitionshöhe."
+investition_in_arbeitsschutz_return_on_prevention,Investition in Arbeitsschutz (Return on Prevention),"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Institutions-Studie (Konsortium),,,Investitionssumme_Arbeitsschutz (alternativ Schätzwert: 1.200 € × Anzahl_Mitarbeiter),Profit_Impact = OHS_Invest * 1.2,benchmark_based,OHS_Invest (oder oshPreventionCosts),"Netto-Return: 1,2 (=2,2-1,0).",OHS_Invest,0.0,200000.0,1000.0,EUR/Jahr,0.8,1.2,wie oben,"Doppelung mit Arbeitssicherheit (ROI 2,2). Entscheiden, welche Formel genutzt wird.",people_osh_profit,mid,9,9,none,ISSA/DGUV (2013/2020),ISSA/DGUV (2013/2020),existing_measure,Vorschlag (input absolut),"Formeltext: Profit_Impact = OHS_Invest * 1,2 (Netto-Return). Slider = Investitionshöhe."
+flexible_arbeitsmodelle_fwa_and_autonomie,Flexible Arbeitsmodelle (FWA) & Autonomie,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,,Mitarbeitergewinnung und -bindung,Studienbasierte Werthebelmaßnahme,Peer-reviewed / Längsschnitt,,," Personalkosten_Gesamt, Anteil_Wissensarbeiter (Faktor nur auf diese Gruppe anwenden)
+Wahl Faktor:
+Default/mittelfristig (neutral): 2,5 %
+Konservativ/kurzfristig: 1,5 %
+Optimistisch/langfristig: 4,0–5,0 %",Productivity_Gain = Personalkosten * 0.025,benchmark_based,personnelCosts; knowledgeWorkerShare(optional); productivityUplift(optional); f,"Default productivityUplift=2,5% (Range 1,5%..5,0%). Optional nur auf Wissensarbeiter-Anteil anwenden.",productivityUplift_pct,1.5,5.0,0.1,%,0.6,2.0,"Effekt moderat, aber stark abhängig von Umsetzung & Rollenmix",,people_fwa_productivity,mid,9,9,none,"Maioli et al. (2024), The impact of flexible work on SME
+performance",Maioli et al. (2024),existing_measure,Vorschlag (single slider),"Hinweis nennt Range 1,5%..5,0%, Default 2,5%. Slider = Produktivitäts-Uplift auf (Teil der) Personalkosten."
+diversifizierung_des_beirats_boards,Diversifizierung des Beirats / Boards,"Human-Capital-Effekte mit Verzögerung (Retention/Qualifikation), 1-3 Jahre. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Talente sichern,,Nachfolgeregelung und Unternehmenswertsteigerung,Studienbasierte Werthebelmaßnahme,Peer-reviewed ,,,"ilanzsumme (Total Assets), Existenz_Beirat_Aufsichtsrat (Boolean switch)",ROA_Uplift = Gesamt_Assets * f,benchmark_based,totalAssets; roaUplift(optional); f; hasBoard(optional),ROA-Uplift Range 2%..8%. Baseline 2%.,roaUplift_pct,2.0,8.0,0.5,%,1,4.0,"Literaturkorridor sehr breit, Implementierung/Selektionseffekt",,gov_board_diversity,mid,9,9,none,"Muhammad & Migliori (2024), Corporate governance and SME
+performance: Is technological capability a
+missing link?",Muhammad & Migliori (2024),existing_measure,Vorschlag (single slider),Hinweis: ROA-Uplift Range 2%..8%. Slider = Rendite-Uplift; wirkt auf totalAssets via Formel.
+cyber_resilienz_and_datenschutz,Cyber-Resilienz & Datenschutz,Default: mittelfristiger Wirkungseintritt. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär,,,Zukunftsrisiken- und -chancenradar,Studienbasierte Werthebelmaßnahme,Peer-reeviewed,,,"Erwartete Anzahl relevanter Cyber-Vorfälle pro Jahr
+
+Auswahl (Dropdown oder Slider):
+0,5 = selten
+1,0 = durchschnittlich (Default)
+2,0 = erhöht
+
+Durchschnittliche Kosten pro Vorfall (EUR)
+Auswahl über Größenklasse (kein Freitext nötig):
+- Klein (KMU): 80.000 – 150.000 EUR (Default: 95.000)
+- Mittel: 150.000 – 500.000 EUR
+- Groß: 500.000 – 5.000.000 EUR
+
+Umfang / Qualität der Cybersecurity-Maßnahme
+
+Auswahl:
+
+- Basis (z. B. Awareness, einfache Policies) → 10–15 %
+- Standard (MFA, Backups, Prozesse) → 20–30 % (Default: 25 %)
+- Hoch (ISMS, ISO-ähnlich, Monitoring) → 35–45 %
+
+Dieser Wert ist der Risikoreduktionsfaktor.","Expected_Cyber_Cost =  Incidents_per_Year* Avg_Cost_per_Incident
+Risk_Savings =  Expected_Cyber_Cost* Risk_Reduction_Factor",risk_expected_loss,incidentsPerYear; avgCostPerIncident; riskReductionFactor,"Defaults: incidentsPerYear=1,0; avgCostPerIncident=95.000; riskReductionFactor=0,25.",riskReduction_pct,0.0,50.0,5.0,%,0.7,1.3,Expected-loss Parameterunsicherheit,,risk_cyber_expected_loss,mid,9,9,none,"1. Primäre Kosten- und Schadensquellen (Monetarisierung)
+HDI Cyber-Studie (KMU-Fokus)
+Herausgeber: HDI Versicherung AG
+Inhalt: Durchschnittliche Schadenhöhe von Cyberangriffen bei KMU
+Zentrale Kennzahl: ca. 95.000 EUR Schaden pro Vorfall (KMU)
+Relevanz: Default-Kostenbasis für kleine und mittlere Unternehmen
+Evidenztyp: Versicherungsdaten, empirische Erhebung
+Eignung für Rechner: hoch (KMU-nah, Euro-Werte)
+
+IBM / Ponemon Institute – Cost of a Data Breach Report (jährlich, z. B. 2023/2024)
+
+Herausgeber: IBM Security, Ponemon Institute
+Inhalt: Globale Benchmark zu Kosten von Datenschutz- und Cybervorfällen
+Zentrale Kennzahl: Ø USD 4–5 Mio pro Vorfall (Großunternehmen)
+Relevanz: Skalierung und Obergrenze, nicht KMU-Default
+Evidenztyp: internationale Panelstudie
+Eignung für Rechner: mittel (v. a. für größere Unternehmen)
+
+2. Eintrittswahrscheinlichkeit und Risikologik
+
+ENISA – Threat Landscape / Cybersecurity Reports
+Herausgeber: European Union Agency for Cybersecurity
+Inhalt: Häufigkeit, Typen und Trends von Cybervorfällen in Europa
+Relevanz: Begründung der Annahme „≥ 1 Vorfall/Jahr“ in vielen Branchen
+Evidenztyp: institutionelle Auswertung, Incident-Daten
+Eignung für Rechner: hoch (Regulatorisch anerkannt)
+
+3. Wirkung und ökonomische Relevanz von Cyberrisiken
+Maioli, Tiwasing, Atterton (2023)
+“Repeated Data Breaches and Firm Value”
+Quelle: SSRN / ERC Research Paper No. 115
+Inhalt: Kapitalmarktreaktionen auf Cybervorfälle
+Zentrale Aussage: Cybervorfälle führen zu signifikantem Unternehmenswertverlust, besonders bei Wiederholung
+Relevanz: Belegt wirtschaftliche Materialität, nicht Kostenhöhe
+Evidenztyp: akademische Event-Study
+
+Eignung für Rechner: qualitativ / flankierend",HDI Cyber Studie,existing_measure,Vorschlag (single slider),"Defaults: incidentsPerYear, avgCostPerIncident, riskReductionFactor=0,25. Slider = Risikoreduktion in % (0..50%). Formel: expectedCost * (riskReduction_pct/100)."
+iso_14001_zertifizierung_export_booster,ISO 14001 Zertifizierung (Export-Booster),"Default: mittelfristiger Wirkungseintritt. Reporting/Proof verstärkt Vertrauen, Markt-/Kundenwirkung und Konditionen",,,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed,,,"Pflicht-Inputs
+
+Jahresumsatz gesamt
+
+Exportquote (%)
+
+Selektoren (Dropdowns, kein Rechnen für den User)
+
+Marktkontext
+
+☐ überwiegend Binnenmarkt
+☐ Export / internationale B2B-Kunden
+☐ stark regulierte / ESG-sensitive Lieferketten (OEMs, öffentliche Hand)
+
+Branchen-/Prozessintensität
+
+☐ niedrig (Handel, einfache Dienstleistungen)
+☐ mittel (verarbeitendes Gewerbe, Bau)
+☐ hoch (energie-/materialintensive Produktion)
+
+Umsetzungsgrad ISO 14001
+
+☐ Basis (Compliance)
+☐ Substanziell (Prozessintegration)
+☐ Strategisch (kontinuierliche Verbesserung, Marktpositionierung)","ISO14001_Total_Benefit = Export_Revenue_Add + Efficiency_Output_Add
+
+Export_Revenue_Add = Umsatz * Exportquote * Market_Uplift_Factor * (implementationLevel/100)
+Efficiency_Output_Add = Umsatz * Efficiency_Factor
+
+Market_Uplift_Factor (konservativ, literaturbasiert)
+Binnenmarkt	0.0 – 0.5 %
+Export / B2B	1.0 – 2.0 %
+Stark ESG-sensitiv	2.0 – 3.0 %
+
+Efficiency_Factor
+niedrig	0.0 %
+mittel	0.5 – 1.0 %
+hoch	1.0 – 2.0 %
+
+Umsetzungsintensität ISO 14001
+Auswahl im Tool	Beschreibung	Implementation_Factor (% → /100)
+Basis / Compliance	Zertifikat, minimale Integration	60
+Substanziell	Prozesse integriert, KPIs genutzt	100 (Default)
+Strategisch	Aktives Verbesserungs- und Marktsystem	130",benchmark_based,revenue; exportShare; marketContext; processIntensity; implementationLevel,"Konservative Faktoren je Kontext (siehe Formeltext). ImplementationFactor Default 1,0.",implementationLevel,0.0,100.0,5.0,%,0.6,1.4,"Stark kontextabhängig (Markt, Branche, Umsetzung)",,env_iso14001_export,mid,9,9,multiplier,"Carrillo & Labella. ISO 14001 as a marketing tool in international markets
+
+World Bank (2020). The effects of adopting international standards on sales and exports
+
+Fura et al. ISO 14001 system maturity and revenue performance
+
+He et al. (2015). ISO adoption and firm performance
+
+Meta-Analyse freiwilliger Umweltstandards (53 Studien, 182k Unternehmen)
+
+Selektionseffekt: Heras-Saizarbitoria et al. (2011)
+
+KMU-Fokus Agrifood Spanien (ISO 14001 & Exportumsatz)
+
+Zubeltzu-Jaka, Erauskin-Tolosa & Barinaga-Rementeria (2024)
+“Throwing light on the relationship between voluntary environmental certification and corporate financial performance: a meta-analysis-based study”",siehe Quellen,existing_measure,Vorschlag (single slider),Hinweis: implementationLevel ist explizit. Slider = Implementierungsgrad (0..1).
+green_product_innovation,Green Product Innovation,Default: mittelfristiger Wirkungseintritt. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär,,,Marktpositionierung und Kommunikationsstrategie,Studienbasierte Werthebelmaßnahme,Peer-reviewed,,"Evidenzbasis aus der Studie
+
+Die zugrunde gelegte Studie untersucht KMU im produzierenden Gewerbe und modelliert den Zusammenhang zwischen:
+
+Green Product Innovation (GPI)
+
+Sustainable Competitive Advantage (SCA)
+
+Business Performance (BP)
+
+Ergebnis (SEM, signifikant):
+
+GPI → SCA: positiver Effekt, β = 0,372, p < 0,001
+
+SCA → BP: positiver Effekt, β = 0,231, p < 0,001
+
+GREEN-~1
+
+Interpretation:
+Grüne Produktinnovationen erhöhen den nachhaltigen Wettbewerbsvorteil. Dieser Wettbewerbsvorteil verbessert die Business Performance der KMU.
+
+Wichtig für die Modellierung:
+Die Studie quantifiziert keine direkte Preisprämie und keinen Euro-Effekt, sondern zeigt einen signifikanten, indirekten Performance-Zusammenhang.","Jahresumsatz (EUR)
+
+Green Share: Anteil des Umsatzes, der auf „grüne Produkte“ entfällt (%)
+
+Optionaler Selektor (für konservative Skalierung):
+
+Umsetzungsintensität (Compliance / substanziell / strategisch)
+
+Parameterisierung (konservativ)
+
+Performance_Uplift_Factor: 0,5–1,0 % (Default 0,75 %)
+Begründung: Studie zeigt signifikante Performancewirkung, aber keine Euro- oder Preiswerte. Daher konservative Monetarisierung als kleiner Umsatzhebel.
+
+Implementation_Factor:
+
+Compliance: 0,6
+
+Substanziell (Default): 1,0
+
+Strategisch: 1,3
+Begründung: Wettbewerbsvorteil hängt davon ab, ob Innovation real im Markt wirkt oder nur intern behauptet wird.",Green_Revenue_Uplift =  Umsatz* Green_Share* Performance_Uplift_Factor* Implementation_Factor,benchmark_based,revenue; greenShare; performanceUpliftFactor(optional); implementationFactor(optional),"performanceUpliftFactor Default 0,75% (Range 0,5%..1,0%). implementationFactor Default 1,0.",performanceUplift_pct,0.5,1.0,0.05,%,0.6,1.4,"Indirekt monetarisiert, konservativer Umsatzhebel",,revenue_green_product_innovation,mid,9,9,none,"Maziriri, E.T., & Maramura, T. (2022).
+Green innovation in SMEs: the impact of green product and process innovation on achieving sustainable competitive advantage and improved business performance.
+
+Impact of green innovation on environmental performance and financial performance (Environment, Development and Sustainability (peer-reviewed Journal): https://link.springer.com/article/10.1007/s10668-023-03328-4",Lokal gespeichert,existing_measure,Vorschlag (single slider),"Hinweis: performanceUpliftFactor Range 0,5%..1,0%, Default 0,75%. Slider = Performance-Uplift in %."
+ops_fleet_electrification,lektrifizierung der Last-Mile-Flotte (OpEx-Differenz),"Operativer Hebel, Wirkung typischerweise innerhalb 0-12 Monate. Operativer Effekt unabhängig von Reporting; Reporting höchstens sekundär",Betriebskosten senken,E,Ressourceneffizienz und Betriebskostenoptimierung,Direkt kalkulierbare Effizienzmaßnahme,Peer-reviewed,"Evidenzbasis
+
+Energieverbrauch & Preise:
+Gouveia et al. (2025), Sustainability, modellieren Betriebskosten exemplarisch für KMU-Fahrzeuge. Die Autoren weisen explizit darauf hin, dass die Werte Szenariocharakter haben und an den Einzelfall angepasst werden sollen.
+
+Wartungskosten:
+Danielis et al. (2026), Elsevier, liefern laufleistungsbasierte Wartungskosten (EUR/100 km) für Diesel- und Elektro-LCVs. Diese Form ist für Flottenrechnungen methodisch robuster als fixe Jahreswerte.
+
+Plausibilisierung:
+Fraunhofer IML und Vincentric zeigen in Real- bzw. Flottenanalysen signifikante OpEx-Vorteile für E-Fahrzeuge. Diese Ergebnisse werden nicht als Koeffizienten, sondern als Plausibilitätsanker genutzt.
+
+Evidenzstärke
+
+Mittel bis hoch, mit klarer Abgrenzung:
+
+Hoch für die Rechenlogik (Differenzrechnung realer Kosten).
+
+Mittel für die Default-Werte, da diese als editierbare Szenarien aus Literatur-Fallstudien stammen.","Quantifizierung des jährlichen operativen Kostenvorteils (OpEx) durch die Umstellung von Diesel-Leicht-LKW (LCV) auf batterieelektrische Fahrzeuge (BEV).
+Die Maßnahme betrachtet ausschließlich laufende Betriebskosten und ist bewusst CapEx-neutral.
+
+Die jährliche Einsparung ergibt sich aus der Differenz der laufenden Betriebskosten pro Fahrzeug:
+
+Energiekosten (Kraftstoff vs. Strom)
+
+Wartungskosten (laufleistungsabhängig)
+
+optional: EV-spezifische Strom-Nebenkosten (z.B. erhöhte Anschlussleistung)
+
+Die Logik entspricht einer klassischen Kostenstellenrechnung und ist unabhängig von Förderungen oder Investitionsentscheidungen.","Inputs (mit Defaults)
+
+Pflicht:
+
+n_vehicles (Default 1)
+
+km_pa (Default 30_000)
+
+Energie (Defaults als Szenario, aus Gouveia Case-Study):
+
+diesel_l_per_100km (Default 8.0)
+
+sustainability-17-01785
+
+ev_kwh_per_100km (Default 21.0)
+
+sustainability-17-01785
+
+diesel_price_eur_per_l (Default 1.80)
+
+sustainability-17-01785
+
+elec_price_eur_per_kwh (Default 0.18)
+
+sustainability-17-01785
+
+Wartung (km-basiert, Default aus Danielis 2026):
+
+maint_diesel_eur_per_100km (Default 3.67)
+
+maint_ev_eur_per_100km (Default 3.00)
+
+1-s2.0-S2210539526000015-main
+
+Optionaler EV-spezifischer OpEx-Block (Netzleistung/Contracted Power Increase, CPI):
+
+cpi_ev_eur_pa (Default 0; wenn aktiviert: 121.7)
+
+sustainability-17-01785
+
+Guardrails (empfohlen)
+
+n_vehicles: 1..500
+
+km_pa: 5_000..100_000
+
+diesel_l_per_100km: 5..20
+
+ev_kwh_per_100km: 15..40
+
+diesel_price_eur_per_l: 0.8..3.0
+
+elec_price_eur_per_kwh: 0.05..0.60 (Depot vs Public kann stark variieren)","export function savingsFleetElectrificationOpex({
+  n_vehicles = 1,
+  km_pa = 30000,
+
+  diesel_l_per_100km = 8.0,
+  ev_kwh_per_100km = 21.0,
+
+  diesel_price_eur_per_l = 1.80,
+  elec_price_eur_per_kwh = 0.18,
+
+  maint_diesel_eur_per_100km = 3.67,
+  maint_ev_eur_per_100km = 3.00,
+
+  // optional: contracted power increase cost for EV (set to 121.7 if applicable)
+  cpi_ev_eur_pa = 0
+} = {}) {
+  const kmFactor = km_pa / 100;
+
+  const opexDiesel =
+    kmFactor * (diesel_l_per_100km * diesel_price_eur_per_l + maint_diesel_eur_per_100km);
+
+  const opexEV =
+    kmFactor * (ev_kwh_per_100km * elec_price_eur_per_kwh + maint_ev_eur_per_100km) +
+    cpi_ev_eur_pa;
+
+  const savingsPerVehicle = opexDiesel - opexEV;
+  return n_vehicles * savingsPerVehicle;
+}",,,"Neues Feld bandwidthPresets mit {low, base, high} notwendig",TODO,,,,,"BASE (eure Defaults)
+
+diesel_l_per_100km = 8,0
+
+ev_kwh_per_100km = 21,0
+
+diesel_price_eur_per_l = 1,80
+
+elec_price_eur_per_kwh = 0,18
+
+maint_diesel_eur_per_100km = 3,67
+
+maint_ev_eur_per_100km = 3,00
+
+cpi_ev_eur_pa = 0
+
+LOW (konservativ)
+
+diesel_l_per_100km = 7,0
+
+ev_kwh_per_100km = 25,0
+
+diesel_price_eur_per_l = 1,40
+
+elec_price_eur_per_kwh = 0,30
+
+maint_diesel_eur_per_100km = 3,30
+
+maint_ev_eur_per_100km = 3,10
+
+cpi_ev_eur_pa = 121,7
+
+HIGH (optimistisch)
+
+diesel_l_per_100km = 9,0
+
+ev_kwh_per_100km = 19,0
+
+diesel_price_eur_per_l = 2,20
+
+elec_price_eur_per_kwh = 0,12
+
+maint_diesel_eur_per_100km = 4,00
+
+maint_ev_eur_per_100km = 2,60
+
+cpi_ev_eur_pa = 0",,,"Rechne dreimal mit denselben User-Inputs (n_vehicles, km_pa) und den jeweiligen Preset-Parametern.",,short,2,5,none,"Studie / Quelle
+Fokus & Relevanz für die Formel
+Download-Link (DOI/URL)
+Gouveia et al. (2025)
+Primärquelle für Wartungskonstanten (1.000 € vs. 400 €), Verbräuche (8L/100km vs. 21kWh/100km) und Energiepreis-Szenarien.
+MDPI Sustainability
+Danielis et al. (2026)
+Validierung der Wartungskosten pro 100km für gekühlte LCVs (3,67 € vs. 3,00 €).
+ScienceDirect / RTBM
+Vincentric (2024)
+Datenbasis für die Kraftstoffersparnis und Amortisationslogik im US/EU-Vergleich.
+Vincentric Market Analysis
+Qmerit (2024)
+Nachweis der Wartungsreduktion um 40% bis 50% bei Elektroflotten.
+Qmerit Blog / Whitepaper
+Fraunhofer IML
+Praxisnahe Einsparungspotenziale (30-60%) für Logistikflotten im Realbetrieb.
+Fraunhofer IML Publikationen
+Stet (2024)
+Methodische Grundlage für die Kosten-Nutzen-Analyse (CBA) in Logistikunternehmen.
+ResearchGate / CJEE",,existing_measure,TODO (Multi-Input),"Das ist ein Multi-Input-Case (n_vehicles, km_pa, Preise, Verbräuche). Entweder mehrere Felder oder vordefinierte Presets (low/base/high)."

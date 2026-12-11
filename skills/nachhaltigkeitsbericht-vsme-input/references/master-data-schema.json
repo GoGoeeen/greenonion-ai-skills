@@ -1,0 +1,229 @@
+{
+  "_schema_version": "1.0",
+  "_beschreibung": "Single Source of Truth für VSME-Nachhaltigkeitsbericht. Jeder Wert hat eine Quellenangabe. null = nicht verfügbar. _unsicher: true = Wert zweifelhaft, muss verifiziert werden.",
+
+  "meta": {
+    "firma": null,
+    "firma_quelle": null,
+    "rechtsform": null,
+    "wirtschaftssektor": null,
+    "hauptsitz": null,
+    "weitere_standorte": null,
+    "berichtsjahr": null,
+    "berichtsgrenze": null,
+    "bilanzsumme_eur": null,
+    "bilanzsumme_quelle": null,
+    "umsatz_eur": null,
+    "umsatz_quelle": null,
+    "ma_gesamt_fte": null,
+    "ma_gesamt_fte_quelle": null,
+    "gruendungsjahr": null,
+    "gf_name": null,
+    "gf_name_quelle": null,
+    "homepage": null,
+    "erstellungsdatum": null,
+    "vsme_scope": "basic",
+    "daten_vollstaendigkeit_prozent": null
+  },
+
+  "unternehmen": {
+    "geschaeftstätigkeit_text": null,
+    "geschaeftstätigkeit_quelle": null,
+    "geschaeftsmodell_text": null,
+    "geschaeftsmodell_quelle": null,
+    "hauptprodukte": null,
+    "hauptprodukte_quelle": null,
+    "maerkte": null,
+    "maerkte_quelle": null,
+    "kunden_beispiele": null,
+    "wertschoepfungskette_upstream": null,
+    "wertschoepfungskette_operations": null,
+    "wertschoepfungskette_downstream": null,
+    "meilensteine": null,
+    "meilensteine_quelle": null,
+    "gf_vorwort_zitat": null,
+    "gf_vorwort_zitat_quelle": null,
+    "branchentrends": null,
+    "branchentrends_quelle": null
+  },
+
+  "b3_energie_emissionen": {
+    "berichtszeitraum": null,
+    "strom_erneuerbar_kwh": null,
+    "strom_erneuerbar_kwh_quelle": null,
+    "strom_nicht_erneuerbar_kwh": null,
+    "strom_nicht_erneuerbar_kwh_quelle": null,
+    "strom_gesamt_kwh": null,
+    "brennstoff_erneuerbar_kwh": null,
+    "brennstoff_erneuerbar_kwh_quelle": null,
+    "brennstoff_nicht_erneuerbar_kwh": null,
+    "brennstoff_nicht_erneuerbar_kwh_quelle": null,
+    "energie_gesamt_kwh": null,
+    "ghg_scope1_tco2e": null,
+    "ghg_scope1_tco2e_quelle": null,
+    "ghg_scope1_quellen_aufschluessel": null,
+    "ghg_scope2_location_tco2e": null,
+    "ghg_scope2_location_tco2e_quelle": null,
+    "ghg_scope2_market_tco2e": null,
+    "ghg_scope3_tco2e": null,
+    "ghg_scope3_kategorien": null,
+    "ghg_gesamt_tco2e": null,
+    "ghg_gesamt_tco2e_quelle": null,
+    "ghg_intensity_tco2e_per_eur": null,
+    "emissionsfaktor_strom_kgco2e_kwh": null,
+    "emissionsfaktor_quelle": null,
+    "berechnungsmethode": null,
+    "basisjahr": null
+  },
+
+  "b4_verschmutzung": {
+    "luftverschmutzung_beschreibung": null,
+    "wasserschadstoffe_beschreibung": null,
+    "bodenkontamination_beschreibung": null,
+    "nicht_zutreffend": null,
+    "nicht_zutreffend_begruendung": null
+  },
+
+  "b5_biodiversitaet": {
+    "standort_flaeche_m2": null,
+    "standort_flaeche_m2_quelle": null,
+    "versiegelte_flaeche_m2": null,
+    "naturnahe_flaeche_m2": null,
+    "naehe_schutzgebiete": null,
+    "biodiversitaet_beschreibung": null,
+    "nicht_zutreffend": null,
+    "nicht_zutreffend_begruendung": null
+  },
+
+  "b6_wasser": {
+    "wasserbezug_m3": null,
+    "wasserbezug_m3_quelle": null,
+    "wasserverbrauch_m3": null,
+    "wasserverbrauch_m3_quelle": null,
+    "wasserquelle": null,
+    "wasserrueckgabe_m3": null,
+    "wasserstress_region": null,
+    "nicht_zutreffend": null,
+    "nicht_zutreffend_begruendung": null
+  },
+
+  "b7_abfall": {
+    "abfall_gesamt_kg": null,
+    "abfall_gesamt_kg_quelle": null,
+    "abfall_sondermuell_kg": null,
+    "abfall_sondermuell_kg_quelle": null,
+    "abfall_recycelt_kg": null,
+    "abfall_recycelt_kg_quelle": null,
+    "abfall_recycling_quote_prozent": null,
+    "hauptabfallstroeme": null,
+    "kreislaufwirtschaft_massnahmen": null
+  },
+
+  "b8_belegschaft_allgemein": {
+    "stichtag": null,
+    "ma_gesamt_koepfe": null,
+    "ma_gesamt_koepfe_quelle": null,
+    "ma_gesamt_fte": null,
+    "ma_vollzeit": null,
+    "ma_teilzeit": null,
+    "ma_unbefristet": null,
+    "ma_befristet": null,
+    "ma_maennlich": null,
+    "ma_weiblich": null,
+    "ma_divers": null,
+    "ma_fuehrung_gesamt": null,
+    "ma_fuehrung_weiblich": null,
+    "frauenanteil_gesamt_prozent": null,
+    "frauenanteil_fuehrung_prozent": null,
+    "fluktuation_rate_prozent": null,
+    "fluktuation_eintritte": null,
+    "fluktuation_austritte": null,
+    "belegschaft_quelle": null
+  },
+
+  "b9_gesundheit_sicherheit": {
+    "arbeitsunfaelle_anzahl": null,
+    "arbeitsunfaelle_anzahl_quelle": null,
+    "arbeitsunfaelle_toedlich": null,
+    "krankenstand_tage_pro_ma": null,
+    "krankenstand_prozent": null,
+    "krankenstand_quelle": null,
+    "gesundheitsschutz_massnahmen": null
+  },
+
+  "b10_verguetung_schulungen": {
+    "weiterbildung_std_pro_ma": null,
+    "weiterbildung_std_pro_ma_quelle": null,
+    "weiterbildung_std_maennlich": null,
+    "weiterbildung_std_weiblich": null,
+    "gender_pay_gap_prozent": null,
+    "gender_pay_gap_quelle": null,
+    "mindestlohn_einhaltung": null,
+    "tarifvertrag_vorhanden": null,
+    "tarifvertrag_name": null
+  },
+
+  "b11_korruption": {
+    "verurteilungen_anzahl": null,
+    "bussgelder_eur": null,
+    "antikorruption_schulung_prozent": null,
+    "antikorruption_massnahmen": null
+  },
+
+  "governance": {
+    "nachhaltigkeitsverantwortung_person": null,
+    "nachhaltigkeitsverantwortung_quelle": null,
+    "verhaltenskodex_vorhanden": null,
+    "whistleblower_vorhanden": null,
+    "dsgvo_compliant": null,
+    "compliance_systeme": null,
+    "c6_kinderarbeit_richtlinie": null,
+    "c6_zwangsarbeit_richtlinie": null,
+    "c6_menschenhandel_richtlinie": null,
+    "c6_diskriminierung_richtlinie": null,
+    "c6_betriebsunfall_vorsorge": null,
+    "c6_beschwerdemoeglichkeit": null,
+    "c7_menschenrechtsvorfaelle": null,
+    "c8_einnahmen_sensible_branchen_eur": null,
+    "c9_leitungsorgan_gesamt": null,
+    "c9_leitungsorgan_weiblich": null,
+    "c9_diversitaet_prozent": null,
+    "c5_leiharbeiter_prozent": null,
+    "c5_freiberufler_prozent": null
+  },
+
+  "wesentlichkeitsanalyse": {
+    "prozess_beschreibung": null,
+    "prozess_quelle": null,
+    "vsme_erfuellungsquote_prozent": null,
+    "wesentliche_themen": []
+  },
+
+  "stakeholder": [],
+
+  "esg_ziele_massnahmen": {
+    "ziele_quelle": null,
+    "ziele": [],
+    "roadmap": []
+  },
+
+  "qualitative_texte": {
+    "warum_nachhaltigkeitsbericht": null,
+    "warum_nachhaltigkeitsbericht_quelle": null,
+    "status_quo_beschreibung": null,
+    "status_quo_quelle": null,
+    "entwicklung_mit_greenonion": null,
+    "ausblick_text": null,
+    "ausblick_quelle": null,
+    "offene_vsme_themen": null
+  },
+
+  "datenstatus": {
+    "verifizierte_felder": null,
+    "fehlende_felder_kritisch": [],
+    "fehlende_felder_empfohlen": [],
+    "nicht_zutreffende_felder": [],
+    "letzte_aktualisierung": null,
+    "verifiziert_von": null
+  }
+}

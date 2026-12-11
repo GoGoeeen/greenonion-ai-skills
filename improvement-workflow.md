@@ -9,7 +9,7 @@ generiert und automatisch einen Pull Request auf GitHub öffnet.
 
 ## Voraussetzung: Output_Quality Feld in Airtable
 
-In der Tasks-Tabelle (`tblVf20K7VjxP0NEG`) ein neues Feld hinzufügen:
+In der Tasks-Tabelle (`{AIRTABLE_TASKS_TABLE_ID}`) ein neues Feld hinzufügen:
 
 | Feld | Typ | Werte |
 |---|---|---|
@@ -30,7 +30,7 @@ Schedule: jeden Montag 08:00
 ### Schritt 1: Airtable - Bad Tasks holen
 HTTP Request an Airtable API:
 ```
-GET https://api.airtable.com/v0/apppSRjV2Tn9x6nYX/tblVf20K7VjxP0NEG
+GET https://api.airtable.com/v0/{AIRTABLE_BASE_ID}/{AIRTABLE_TASKS_TABLE_ID}
   ?filterByFormula=AND(
     {Output_Quality}="Bad",
     IS_AFTER({Created}, DATEADD(TODAY(), -7, "days"))
@@ -67,11 +67,10 @@ return Object.entries(grouped).map(([agentId, tasks]) => ({
 ### Schritt 4: Pro Agent - aktuellen Skill aus GitHub laden
 HTTP Request:
 ```
-GET https://raw.githubusercontent.com/GoGoeeen/greenonion-ai-skills/main/agents/
-    {agent_path}/skill.md
+GET https://raw.githubusercontent.com/GoGoeeen/greenonion-ai-skills/main/skills/{skill-name}/SKILL.md
 ```
 
-Agent_path über Airtable Agent-Record holen (GitHub_Skill_Path Feld).
+Den kanonischen Skill-Namen aus `GitHub_Skill_Path` ableiten. Für alte Agentenpfade die [Zuordnung im Migrationsbericht](MIGRATIONSBERICHT.md#bisherige-repo-agenten) verwenden. Derselbe aufgelöste Pfad gilt für das Lesen und für die Aktualisierung im PR-Branch.
 
 ### Schritt 5: Verbesserungsvorschlag generieren
 Claude API Call (claude-sonnet-4-20250514):
@@ -84,7 +83,7 @@ den zugehörigen Skill so, dass die Fehler nicht mehr auftreten.
 Regeln:
 - Ändere nur was nötig ist. Kein Umschreiben funktionierender Teile.
 - Begründe jede Änderung in einem separaten Abschnitt.
-- Gib den vollständigen neuen skill.md Inhalt zurück.
+- Gib den vollständigen neuen `SKILL.md`-Inhalt zurück.
 - Gib danach einen Abschnitt "## Änderungen" mit maximal 5 Bullet Points was geändert wurde.
 ```
 
@@ -119,7 +118,7 @@ GET https://api.github.com/repos/GoGoeeen/greenonion-ai-skills/git/ref/heads/mai
 
 #### 6b: Datei im Branch aktualisieren
 ```
-PUT https://api.github.com/repos/GoGoeeen/greenonion-ai-skills/contents/agents/{agent-name}/skill.md
+PUT https://api.github.com/repos/GoGoeeen/greenonion-ai-skills/contents/skills/{skill-name}/SKILL.md
 Authorization: token {GITHUB_TOKEN}
 
 {
@@ -132,7 +131,7 @@ Authorization: token {GITHUB_TOKEN}
 
 File SHA holen:
 ```
-GET https://api.github.com/repos/GoGoeeen/greenonion-ai-skills/contents/agents/{agent-name}/skill.md
+GET https://api.github.com/repos/GoGoeeen/greenonion-ai-skills/contents/skills/{skill-name}/SKILL.md
 ```
 
 #### 6c: Pull Request erstellen
