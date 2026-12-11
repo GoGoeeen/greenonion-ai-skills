@@ -15,9 +15,14 @@ Vertriebschancen und fällige Follow-ups auf belegter Basis vorbereiten. Anlass 
 - [bafg-outreach-generator](../../skills/bafg-outreach-generator/SKILL.md)
 - [competitive-intelligence-monitor](../../skills/competitive-intelligence-monitor/SKILL.md)
 - [email-writer-martin](../../skills/email-writer-martin/SKILL.md)
-- [leadgen-daily-batch](../../skills/leadgen-daily-batch/SKILL.md)
 - [northdata-outreach](../../skills/northdata-outreach/SKILL.md)
 - [partner-lead-research](../../skills/partner-lead-research/SKILL.md)
+
+### Stillgelegt
+
+- [leadgen-daily-batch](../../skills/leadgen-daily-batch/SKILL.md)
+
+Martin hat die geplante Aufgabe am 11.12.2026 ausgeschaltet. Der Skill dient als historische Referenz.
 
 ## Konnektoren
 
