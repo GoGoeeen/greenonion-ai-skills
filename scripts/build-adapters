@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Erzeugt die lokalen Laufzeitadapter und die README-Zuordnung."""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+HEADER = re.compile(
+    rf"\A---\nname: (?P<name>{NAME})\ndescription: (?P<description>\"[^\n]+\")\n---\n"
+)
+SKILL_LINK = re.compile(
+    rf"^- \[(?P<name>{NAME})\]\(\.\./\.\./skills/(?P=name)/SKILL\.md\)$",
+    re.MULTILINE,
+)
+INDEX_ROW = re.compile(
+    rf"^(?P<start>\| \[(?P<skill>{NAME})\]\(skills/(?P=skill)/SKILL\.md\) \| )"
+    r"[^|\n]+(?P<end> \|[^\n]+)$",
+    re.MULTILINE,
+)
+GENERATED = "Erzeugt mit scripts/build-adapters aus fach-agenten/<name>/AGENT.md."
+
+
+def load_agent(path: Path) -> tuple[str, str, list[str]]:
+    source = path.read_text(encoding="utf-8")
+    header = HEADER.match(source)
+    if not header or header["name"] != path.parent.name:
+        raise ValueError(f"{path.relative_to(ROOT)}: name und description im Kopf prüfen.")
+    description = json.loads(header["description"])
+    if not description.strip() or not path.with_name("MEMORY.md").is_file():
+        raise ValueError(f"{path.relative_to(ROOT)}: Beschreibung und MEMORY.md erforderlich.")
+
+    section = re.search(r"^## Skills\n(.*?)(?=^## |\Z)", source, re.MULTILINE | re.DOTALL)
+    skills = SKILL_LINK.findall(section.group(1)) if section else []
+    if not skills or len(skills) != len(set(skills)):
+        raise ValueError(f"{path.relative_to(ROOT)}: eindeutige Skill-Links in ## Skills erwartet.")
+    return header["name"], description, skills
+
+
+def render_adapters(name: str, description: str) -> dict[Path, str]:
+    directory = f"fach-agenten/{name}"
+    instructions = (
+        f"Lies im freigegebenen Repo-Checkout zuerst AGENTS.md und {directory}/AGENT.md. "
+        f"Lies die Rollen-Memory in {directory}/MEMORY.md. "
+        "Arbeite im delegierten Umfang und nach den dort geltenden Freigaben. "
+        "Öffne aus den zugeordneten Skills nur die für den Auftrag nötigen Dateien. "
+        "Melde Ergebnis, Belege und offene oder blockierte Punkte an den Auftraggeber."
+    )
+    serialized_description = json.dumps(description, ensure_ascii=False)
+    return {
+        ROOT / ".claude" / "agents" / f"{name}.md": (
+            f"---\nname: {name}\ndescription: {serialized_description}\nmodel: inherit\n---\n\n"
+            f"<!-- {GENERATED} -->\n\n{instructions}\n"
+        ),
+        ROOT / ".codex" / "agents" / f"{name}.toml": (
+            f"# {GENERATED}\n"
+            f"name = {json.dumps(name)}\n"
+            f"description = {serialized_description}\n"
+            f"developer_instructions = {json.dumps(instructions, ensure_ascii=False)}\n"
+        ),
+    }
+
+
+def render_index(assignments: dict[str, str], readme: str) -> str:
+    installed = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
+    indexed = [match["skill"] for match in INDEX_ROW.finditer(readme)]
+    if len(indexed) != len(set(indexed)) or set(indexed) != installed:
+        raise ValueError("README-Skill-Index und vorhandene Skill-Dateien stimmen nicht überein.")
+    unknown = assignments.keys() - installed
+    if unknown:
+        raise ValueError(f"Zugeordnete Skills ohne Repo-Datei: {', '.join(sorted(unknown))}")
+
+    def replace_agent(match: re.Match[str]) -> str:
+        agent = assignments.get(match["skill"])
+        cell = f"[`{agent}`](fach-agenten/{agent}/AGENT.md)" if agent else "Offen"
+        return f"{match['start']}{cell}{match['end']}"
+
+    return INDEX_ROW.sub(replace_agent, readme)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Nur auf Abweichungen prüfen.")
+    args = parser.parse_args()
+    targets = {}
+    assignments = {}
+    for path in sorted((ROOT / "fach-agenten").glob("*/AGENT.md")):
+        name, description, skills = load_agent(path)
+        for skill in skills:
+            if skill in assignments:
+                raise ValueError(f"{skill}: mehrere Fachrollen beanspruchen denselben Skill.")
+            assignments[skill] = name
+        targets.update(render_adapters(name, description))
+
+    if not targets:
+        raise ValueError("Keine Fachrollen unter fach-agenten/ gefunden.")
+    readme = ROOT / "README.md"
+    targets[readme] = render_index(assignments, readme.read_text(encoding="utf-8"))
+    changes = []
+    for path, expected in targets.items():
+        current = path.read_text(encoding="utf-8") if path.exists() else None
+        if current == expected:
+            continue
+        if path != readme and current is not None and GENERATED not in current:
+            raise ValueError(f"{path.relative_to(ROOT)}: vorhandener, nicht generierter Adapter.")
+        changes.append((path, expected))
+
+    if args.check and changes:
+        for path, _ in changes:
+            print(f"Abweichung: {path.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    for path, expected in changes:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(expected, encoding="utf-8", newline="\n")
+
+    print(f"{len(targets) - 1} Adapter und README-Zuordnung geprüft. {len(changes)} Änderungen.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)
