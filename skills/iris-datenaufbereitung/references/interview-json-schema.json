@@ -1,0 +1,184 @@
+{
+  "_beschreibung": "Zielstruktur für die Konvertierung von Interview-Transkripten. Jedes Antwortfeld hat answer (paraphrasierte Antwort), confidence (70-100, nur aufnehmen wenn >70), und additional_details (Array mit Zusatzinfos).",
+
+  "document_classification": {
+    "type": "Interview",
+    "category": "Strukturiertes_Assessment_Gespräch",
+    "confidence": null,
+    "participants": []
+  },
+
+  "interview_responses": {
+    "business_profile": {
+      "company_activities": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "unique_selling_points": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "products_markets": {
+      "products_services": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "target_groups": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "challenges_future": {
+      "current_challenges": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "future_expectations": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "value_chain": {
+      "description": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "industry_competition": {
+      "market_position": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "price_sensitivity": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "customer_relations": {
+      "customer_approach": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "sustainability_requirements": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "supply_chain": {
+      "risks": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "critical_materials": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "investments_technology": {
+      "planned_investments": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "employee_relations": {
+      "employer_attractiveness": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "safety_culture": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "training_development": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "management_compliance": {
+      "responsibilities": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "management_systems": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "compliance_processes": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "sustainability_mindset": {
+      "personal_meaning": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "opportunities": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    },
+
+    "project_expectations": {
+      "uncovered_topics": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "project_expectations": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      },
+      "ideal_outcome": {
+        "answer": null,
+        "confidence": null,
+        "additional_details": []
+      }
+    }
+  },
+
+  "key_takeaways": [],
+
+  "additional_insights": [],
+
+  "conversation_quality": {
+    "completeness": null,
+    "clarity": null,
+    "depth": null,
+    "missing_topics": []
+  }
+}

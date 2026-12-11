@@ -1,0 +1,2 @@
+# Unified-Diffs können Leerzeichen als Kontextmarker enthalten.
+migration-diffs/*.diff -whitespace

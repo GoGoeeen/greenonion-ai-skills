@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monatsbuchhaltung"
+  short_description: "Prüft Bank, Karte und Belege monatlich"
+  default_prompt: "Use $buchhaltung-monatsabgleich to reconcile the selected month."

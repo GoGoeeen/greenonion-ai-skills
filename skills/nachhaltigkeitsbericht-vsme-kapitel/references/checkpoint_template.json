@@ -1,0 +1,107 @@
+{
+  "_beschreibung": "Checkpoint-Datei für VSME-Berichtsgenerierung. Wird nach jedem freigegebenen Kapitel aktualisiert. Ermöglicht Wiederaufnahme nach Kontextunterbrechung.",
+  "_schema_version": "1.0",
+
+  "firma": null,
+  "berichtsjahr": null,
+  "gestartet_am": null,
+  "zuletzt_aktualisiert": null,
+
+  "kapitel": {
+    "vorwort": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "kap1_allgemein": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0,
+      "unterkapitel": ["1.1", "1.2", "1.3", "1.4"]
+    },
+    "kap2_stakeholder": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "kap3_wesentlich": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "kap4_management": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "kap5a_umwelt": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0,
+      "e_themen_anzahl": null
+    },
+    "kap5b_sozial": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0,
+      "s_themen_anzahl": null
+    },
+    "kap5c_governance": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0,
+      "g_themen_anzahl": null
+    },
+    "kap6_ausblick": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "kap7_anhang": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0
+    },
+    "mgmt_summary": {
+      "status": "offen",
+      "datei": null,
+      "freigegeben_am": null,
+      "zeichen": null,
+      "plazthalter_anzahl": 0,
+      "hinweis": "ZULETZT generieren — erst wenn alle anderen Kapitel freigegeben"
+    }
+  },
+
+  "offene_plazthalter": [],
+
+  "user_korrekturen": [],
+
+  "statistik": {
+    "kapitel_gesamt": 12,
+    "kapitel_freigegeben": 0,
+    "kapitel_offen": 12,
+    "plazthalter_gesamt": 0,
+    "zeichen_gesamt": 0,
+    "bereit_fuer_skill3": false
+  }
+}

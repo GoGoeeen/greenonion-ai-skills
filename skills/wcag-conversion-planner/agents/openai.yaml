@@ -1,0 +1,3 @@
+interface:
+  display_name: "WCAG Conversion Planner"
+  short_description: "Plant und steuert WCAG-Umsetzungsprojekte ab fertigem Inputpaket."

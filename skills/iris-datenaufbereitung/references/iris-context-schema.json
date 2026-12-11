@@ -1,0 +1,281 @@
+{
+  "_schema_version": "1.0",
+  "_beschreibung": "Single Source of Truth für IRIS-Analyse. Jeder Wert hat ein _quelle-Feld. null = nicht verfügbar. Dieses JSON ist der einzige Input für den iris-analyse Skill.",
+
+  "meta": {
+    "firma": null,
+    "firma_quelle": null,
+    "nace_code": null,
+    "rechtsform": null,
+    "hauptsitz": null,
+    "weitere_standorte": null,
+    "bilanzsumme_eur": null,
+    "bilanzsumme_eur_quelle": null,
+    "umsatz_eur": null,
+    "umsatz_eur_quelle": null,
+    "ma_gesamt_vze": null,
+    "ma_gesamt_vze_quelle": null,
+    "kontaktperson_name": null,
+    "kontaktperson_email": null,
+    "gruendungsjahr": null,
+    "gf_name": null,
+    "homepage": null,
+    "berichtsjahr": null,
+    "erstellungsdatum": null,
+    "bereit_fuer_iris_analyse": false
+  },
+
+  "fragebogen_vsme_basic": {
+    "_status": "nicht_importiert",
+    "b1_basis": {
+      "wirtschaftssektor": null,
+      "rechtsform": null,
+      "hauptstandort": null,
+      "bilanzsumme": null,
+      "umsatz": null,
+      "mitarbeiter": null,
+      "andere_standorte": null,
+      "nachhaltigkeitslabels": null
+    },
+    "b2_praktiken": {
+      "klimawandel": null,
+      "klimawandel_details": null,
+      "verschmutzung": null,
+      "verschmutzung_details": null,
+      "wasserressourcen": null,
+      "wasserressourcen_details": null,
+      "biodiversitaet": null,
+      "biodiversitaet_details": null,
+      "kreislaufwirtschaft": null,
+      "kreislaufwirtschaft_details": null,
+      "eigene_mitarbeiter": null,
+      "eigene_mitarbeiter_details": null,
+      "zulieferbetriebe": null,
+      "zulieferbetriebe_details": null,
+      "bevoelkerungsgruppen": null,
+      "bevoelkerungsgruppen_details": null,
+      "verbraucher_kunden": null,
+      "verbraucher_kunden_details": null,
+      "geschaeftspraktiken": null,
+      "geschaeftspraktiken_details": null
+    },
+    "b3_energie_emissionen": {
+      "strom_erneuerbar_kwh": null,
+      "strom_nicht_erneuerbar_kwh": null,
+      "brennstoff_erneuerbar_kwh": null,
+      "brennstoff_nicht_erneuerbar_kwh": null,
+      "co2_fussabdruck_bekannt": null,
+      "ghg_emissionen_angabe": null
+    },
+    "b4_verschmutzung": {
+      "meldet_verschmutzung": null,
+      "schadstoffe_liste": null,
+      "nicht_zutreffend": null
+    },
+    "b5_biodiversitaet": {
+      "standorte_sensible_gebiete": null,
+      "standorte_details": null,
+      "flaeche_details": null,
+      "nicht_zutreffend": null
+    },
+    "b6_wasser": {
+      "wasserbezug_m3": null,
+      "hoher_wasserverbrauch": null,
+      "wasserverbrauch_m3": null
+    },
+    "b7_ressourcen_abfall": {
+      "wesentliche_materialfluesse": null,
+      "herkoemmlicher_abfall_kg": null,
+      "sondermuell_kg": null,
+      "recycling_wiederverwendung_kg": null
+    },
+    "b8_belegschaft": {
+      "mitarbeiter_nach_vertragsart_geschlecht": null,
+      "fluktuation": null
+    },
+    "b9_gesundheit_sicherheit": {
+      "arbeitsunfaelle_anzahl": null,
+      "toedliche_unfaelle": null
+    },
+    "b10_verguetung_schulung": {
+      "weiterbildungsstunden": null,
+      "gender_pay_gap": null
+    },
+    "b11_korruption": {
+      "verurteilungen_bussgelder": null,
+      "taxonomie_relevanz": null
+    },
+    "disclosure_status": {
+      "b2": null,
+      "b3": null,
+      "b4": null,
+      "b5": null,
+      "b6": null,
+      "b7": null,
+      "b8": null,
+      "b9": null,
+      "b10": null,
+      "b11": null
+    }
+  },
+
+  "fragebogen_vsme_comprehensive": {
+    "_status": "nicht_importiert",
+    "c1_uebergangspraktiken": null,
+    "c2_energie_detail": null,
+    "c3_verschmutzung_detail": null,
+    "c4_biodiversitaet_detail": null,
+    "c5_wasser_detail": null,
+    "c6_c7_ressourcen_belegschaft": null,
+    "c8_gesundheit_detail": null,
+    "c9_stakeholder_prozess": null
+  },
+
+  "fragebogen_extras": {
+    "_status": "nicht_importiert",
+    "cybersecurity_aktivitaeten": null,
+    "cybersecurity_rating": null,
+    "energieverbrauch_ueber_20k": null,
+    "gebaeude_vertragsart": null,
+    "rohstoffe_nicht_eu": null,
+    "rohstoffe_ueber_50t": null,
+    "nachfolge_relevant": null,
+    "nachfolgeplanung_vorhanden": null,
+    "uebergabe_geplant_5_7_jahre": null,
+    "risikomanagement_zufriedenheit_score": null,
+    "groesste_risiken_freitext": null,
+    "liquiditaetsengpaesse": null,
+    "liquiditaetsloesung": null,
+    "finanzierungszufriedenheit_score": null,
+    "finanzierungsinteressen": null,
+    "kapitalstruktur": null
+  },
+
+  "stakeholder": {
+    "_status": "nicht_importiert",
+    "gruppen": [
+      { "name": "Kunden", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Mitarbeiter", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Mitbewerber", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Management", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Partnerfirmen", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Banken", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Behoerden", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Lieferanten", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Anrainer", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Verbaende", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "Medien", "interesse": null, "einfluss": null, "groesse": null },
+      { "name": "NGOs", "interesse": null, "einfluss": null, "groesse": null }
+    ],
+    "weitere_gruppen": null,
+    "weitere_gruppen_details": null
+  },
+
+  "co2": {
+    "_status": "nicht_erfasst",
+    "berichtsjahr": null,
+    "gesamtemission_kg_co2e": null,
+    "gesamtemission_kg_co2e_quelle": null,
+    "scope1_kg_co2e": null,
+    "scope2_kg_co2e": null,
+    "scope3_kg_co2e": null,
+    "scope3_status": "nicht_erfasst",
+    "quellen_aufschluesselung": {
+      "strom_kg_co2e": null,
+      "strom_kwh": null,
+      "diesel_kg_co2e": null,
+      "diesel_liter": null,
+      "erdgas_kg_co2e": null,
+      "erdgas_kwh_oder_m3": null,
+      "benzin_kg_co2e": null,
+      "benzin_liter": null,
+      "sonstige": null
+    },
+    "kennzahlen": {
+      "emission_pro_mitarbeiter_kg": null,
+      "emission_pro_eur_umsatz_kg": null,
+      "baumbindung_stueck": null,
+      "erdumrundungen_auto": null
+    },
+    "sicherheitsaufschlag_prozent": 5,
+    "berechnungsmethode": null,
+    "plausibilitaet_ok": null,
+    "plausibilitaet_anmerkungen": null
+  },
+
+  "interview": {
+    "_status": "nicht_vorhanden",
+    "interview_datum": null,
+    "transkript_quelle": null,
+    "zusammenfassung_md": null,
+    "strukturiert": null
+  },
+
+  "recherche": {
+    "_status": "nicht_durchgefuehrt",
+    "unternehmen": {
+      "executive_summary": null,
+      "geschaeftsmodell": null,
+      "hauptprodukte": null,
+      "marktposition": null,
+      "wettbewerber": [],
+      "eigentuemerstruktur": null,
+      "aktuelle_news": null,
+      "finanzkennzahlen": null,
+      "quellen": []
+    },
+    "branche": {
+      "marktvolumen": null,
+      "wachstum_cagr": null,
+      "prognose": null,
+      "trends": [],
+      "nachhaltigkeitsthemen": [],
+      "regulatorik": [],
+      "fachkraeftesituation": null,
+      "technologische_entwicklungen": null,
+      "quellen": []
+    },
+    "risiken_chancen": {
+      "physische_klimarisiken": [],
+      "transitionsrisiken": [],
+      "lieferkettenrisiken": [],
+      "regulatorische_risiken": [],
+      "reputationsrisiken": [],
+      "marktchancen_nachhaltigkeit": [],
+      "finanzierungsvorteile_esg": [],
+      "quellen": []
+    },
+    "recherche_datum": null,
+    "wissensluecken": []
+  },
+
+  "wertschoepfungskette": {
+    "upstream": null,
+    "upstream_quelle": null,
+    "operations": null,
+    "operations_quelle": null,
+    "downstream": null,
+    "downstream_quelle": null,
+    "nachhaltigkeitshotspots": []
+  },
+
+  "datenstatus": {
+    "gesichtete_quellen": [],
+    "stammdaten_vollstaendig": null,
+    "fragebogen_vsme_basic_importiert": false,
+    "fragebogen_extras_importiert": false,
+    "stakeholder_importiert": false,
+    "co2_validiert": false,
+    "interview_verarbeitet": false,
+    "firmenrecherche_durchgefuehrt": false,
+    "branchenrecherche_durchgefuehrt": false,
+    "vsme_disclosures_vollstaendig": 0,
+    "vsme_disclosures_teilweise": 0,
+    "vsme_disclosures_fehlend": 0,
+    "gesamtstatus_prozent": 0,
+    "letzte_aktualisierung": null,
+    "fehlende_daten_kritisch": [],
+    "fehlende_daten_empfohlen": [],
+    "plausibilitaetsprobleme": []
+  }
+}
