@@ -20,7 +20,7 @@ Maßgeblich sind fällige Follow-ups im Pilotumfang. Ein Follow-up gilt als verp
 
 ## Kill-Kriterium je Rolle
 
-- **Weiterbetrieb:** Mindestens **3 Stunden pro Woche** belegte Netto-Zeitersparnis **oder 0 verpasste fällige Follow-ups** im Vier-Wochen-Pilot.
+- **Weiterbetrieb:** Mindestens **3 Stunden pro Woche** belegte Netto-Zeitersparnis reichen aus. Alternativ genügen **0 verpasste Follow-ups**, wenn für die Rolle im Vier-Wochen-Pilot mindestens **5 Follow-ups** fällig waren. Unterhalb dieser Mindestzahl entscheidet allein die Zeitersparnis. Die Mindestzahl ist ein Vorschlag zur Prüfung im PR.
 - **Abschaltung:** Nach vier Wochen stoppt Martin den Pilot der betreffenden Rolle, wenn kein Kriterium belegt erreicht wurde. Eine fehlende oder ungeklärte Messbasis im Abschlussbericht offen ausweisen.
 
 Die Zeitersparnis pro Woche ist der vergleichbare manuelle Aufwand abzüglich Aufwand mit Pilot einschließlich Prüfung und Nacharbeit. Die Follow-up-Auswertung enthält immer die Anzahl fälliger Fälle. Kein Versand im Vertriebspilot. Bei einer Wirkung außerhalb des freigegebenen Rahmens pausiert die betroffene Rolle und meldet den Vorfall unmittelbar.

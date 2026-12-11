@@ -19,6 +19,7 @@ Freigegebene Kundenunterlagen aufbereiten und vereinbarte Ergebnisse mit nachvol
 - [nachhaltigkeitsbericht-vsme-kapitel](../../skills/nachhaltigkeitsbericht-vsme-kapitel/SKILL.md)
 - [quellencheck-vsme-bericht](../../skills/quellencheck-vsme-bericht/SKILL.md)
 - [vsme-experte](../../skills/vsme-experte/SKILL.md)
+- [vsme-qualitaetscheck](../../skills/vsme-qualitaetscheck/SKILL.md)
 - [wcag-conversion-planner](../../skills/wcag-conversion-planner/SKILL.md)
 - [wesentlichkeitsanalyse](../../skills/wesentlichkeitsanalyse/SKILL.md)
 

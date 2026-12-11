@@ -24,7 +24,7 @@ Die Agenten-Spalte wird aus den Skill-Listen der jeweiligen `fach-agenten/<name>
 | [interaktives-angebot](skills/interaktives-angebot/SKILL.md) | Offen | Nachgetragen |
 | [iris-docx](skills/iris-docx/SKILL.md) | Offen | Importiert |
 | [kmu-digital-barrierefreiheit](skills/kmu-digital-barrierefreiheit/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Importiert, Live-Ablauf prüfen |
-| [leadgen-daily-batch](skills/leadgen-daily-batch/SKILL.md) | [`vertrieb`](fach-agenten/vertrieb/AGENT.md) | Importiert, Live-Ablauf prüfen |
+| [leadgen-daily-batch](skills/leadgen-daily-batch/SKILL.md) | [`vertrieb`](fach-agenten/vertrieb/AGENT.md) | Stillgelegt seit 11.12.2026 |
 | [linkedin-content-mining](skills/linkedin-content-mining/SKILL.md) | [`marketing`](fach-agenten/marketing/AGENT.md) | Importiert |
 | [linkedin-post-generator-martin](skills/linkedin-post-generator-martin/SKILL.md) | [`marketing`](fach-agenten/marketing/AGENT.md) | Konsolidiert |
 | [llm-council](skills/llm-council/SKILL.md) | Offen | Importiert |
@@ -41,7 +41,7 @@ Die Agenten-Spalte wird aus den Skill-Listen der jeweiligen `fach-agenten/<name>
 | [task-observer](skills/task-observer/SKILL.md) | [`produkt-entwicklung`](fach-agenten/produkt-entwicklung/AGENT.md) | Importiert, Live-Ablauf prüfen |
 | [task-router](skills/task-router/SKILL.md) | Offen | Migriert |
 | [vsme-experte](skills/vsme-experte/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Importiert |
-| [vsme-qualitaetscheck](skills/vsme-qualitaetscheck/SKILL.md) | Offen | Nachgetragen |
+| [vsme-qualitaetscheck](skills/vsme-qualitaetscheck/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Nachgetragen |
 | [wcag-conversion-planner](skills/wcag-conversion-planner/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Importiert |
 | [wesentlichkeitsanalyse](skills/wesentlichkeitsanalyse/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Konsolidiert |
 
