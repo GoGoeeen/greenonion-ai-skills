@@ -21,6 +21,7 @@ Die Agenten-Spalte verwendet belegte Zuordnungen aus den bisherigen `agents/<nam
 | [greenonion-sustainability-orchestrator](skills/greenonion-sustainability-orchestrator/SKILL.md) | Offen | Importiert |
 | [iris-analyse](skills/iris-analyse/SKILL.md) | Offen | Importiert |
 | [iris-datenaufbereitung](skills/iris-datenaufbereitung/SKILL.md) | Offen | Importiert |
+| [interaktives-angebot](skills/interaktives-angebot/SKILL.md) | Offen | Nachgetragen |
 | [iris-docx](skills/iris-docx/SKILL.md) | Offen | Importiert |
 | [kmu-digital-barrierefreiheit](skills/kmu-digital-barrierefreiheit/SKILL.md) | Offen | Importiert, Live-Ablauf prüfen |
 | [leadgen-daily-batch](skills/leadgen-daily-batch/SKILL.md) | Offen | Importiert, Live-Ablauf prüfen |
@@ -40,6 +41,7 @@ Die Agenten-Spalte verwendet belegte Zuordnungen aus den bisherigen `agents/<nam
 | [task-observer](skills/task-observer/SKILL.md) | Offen | Importiert, Live-Ablauf prüfen |
 | [task-router](skills/task-router/SKILL.md) | `task-router` | Migriert |
 | [vsme-experte](skills/vsme-experte/SKILL.md) | Offen | Importiert |
+| [vsme-qualitaetscheck](skills/vsme-qualitaetscheck/SKILL.md) | Offen | Nachgetragen |
 | [wcag-conversion-planner](skills/wcag-conversion-planner/SKILL.md) | Offen | Importiert |
 | [wesentlichkeitsanalyse](skills/wesentlichkeitsanalyse/SKILL.md) | Offen | Konsolidiert |
 
