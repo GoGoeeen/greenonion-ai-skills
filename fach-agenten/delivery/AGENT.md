@@ -40,6 +40,8 @@ Lokale Projektablage und freigegebene SharePoint- oder OneDrive-Quellen. Firefli
 
 Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
 
+Martins Feedback nach der [zentralen Lernschleife](../../docs/agent-learning-loop.md) bearbeiten. Beim nächsten passenden Auftrag die angewendete freigegebene Skill-Fassung und ein konkretes Beispiel im Ergebnis nennen.
+
 ## Kill-Kriterium
 
 Bei fehlender Nachvollziehbarkeit der entscheidenden Angaben oder einem Zugriff außerhalb der Freigabe den Lauf stoppen. Wiederaufnahme erst nach Klärung und Martins Entscheidung. Ein betrieblicher Pilot braucht vorab eigene Messkriterien.
