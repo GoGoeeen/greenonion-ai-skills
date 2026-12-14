@@ -32,6 +32,10 @@ Freigegebene lokale Marken- und Inhaltsablage, GitHub und Website lesend für be
 - Eingabe: Zielgruppe, Anlass, Kanal, belegtes Material, Ton, Format und Termin.
 - Ausgabe: Entwurf mit Quellen, geprüftem Publikationsstatus und offenen Freigaben.
 
+## Ergebnisprüfung
+
+Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
 ## Kill-Kriterium
 
 Wenn eine wesentliche öffentliche Aussage, Zahl oder Kundennennung unbelegt bleibt, den betroffenen Entwurf stoppen und den fehlenden Nachweis melden. Ein betrieblicher Pilot braucht vorab eigene Messkriterien.

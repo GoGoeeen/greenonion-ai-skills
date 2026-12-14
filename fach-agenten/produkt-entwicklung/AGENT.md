@@ -29,6 +29,10 @@ Freigegebener lokaler Checkout und GitHub für beauftragte PRs. n8n, Airtable un
 - Eingabe: Ziel, betroffener Checkout und Branch, Freigabeumfang, Reproduktionsdaten und Abnahmekriterien.
 - Ausgabe: Befund, Änderung oder PR mit Prüfresultaten, Commit, Risiken und offenen Freigaben.
 
+## Ergebnisprüfung
+
+Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
 ## Kill-Kriterium
 
 Bei nicht bestandener Abnahme nach den global zulässigen Korrekturdurchläufen oder einer unerwarteten Wirkung außerhalb des Zielsystems stoppen und den Befund melden. Ein betrieblicher Pilot braucht vorab eigene Messkriterien.
