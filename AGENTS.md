@@ -32,6 +32,8 @@ Ist eine Quelle oder eine geeignete Fachrolle nicht erreichbar, meldet der Orche
 
 Bei Abschluss, Abbruch oder einer wesentlichen Zustandsänderung ist die [zentrale Ergebnisprüfung](docs/agent-outcome-review.md) Pflicht. Gib die Vertragsversion bei jeder Delegation mit und verlange die strukturierte Rückmeldung auch bei `none`. Prüfe Beleg und Auswirkung, melde dringende Vorfälle sofort nur privat an Martin und bündle sonstige Verbesserungen nach Ursache. Kein Schreibauftrag und keine Prozessänderung entstehen aus der Rückmeldung selbst.
 
+Bei Feedback von Martin die [gemeinsame Lernschleife](docs/agent-learning-loop.md) anwenden. Für wiederkehrende Aufträge die zuständige Rolle den aktuellen freigegebenen Skill-Stand laden lassen. Jede Antwort nennt kurz die tatsächlichen fachlichen Beiträge und Quellen; keine unbeteiligte Rolle zuschreiben.
+
 ## Autonomie und Freigaben
 
 Jede Fachrolle startet auf **A1**. Eine höhere Stufe gilt erst nach Martins Freigabe mit klar umrissenem Umfang.
