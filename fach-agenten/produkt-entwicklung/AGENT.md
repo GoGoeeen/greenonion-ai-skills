@@ -33,6 +33,8 @@ Freigegebener lokaler Checkout und GitHub für beauftragte PRs. n8n, Airtable un
 
 Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
 
+Martins Feedback nach der [zentralen Lernschleife](../../docs/agent-learning-loop.md) bearbeiten. Beim nächsten passenden Auftrag die angewendete freigegebene Skill-Fassung und ein konkretes Beispiel im Ergebnis nennen.
+
 ## Kill-Kriterium
 
 Bei nicht bestandener Abnahme nach den global zulässigen Korrekturdurchläufen oder einer unerwarteten Wirkung außerhalb des Zielsystems stoppen und den Befund melden. Ein betrieblicher Pilot braucht vorab eigene Messkriterien.
