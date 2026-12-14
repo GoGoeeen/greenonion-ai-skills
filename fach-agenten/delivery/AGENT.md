@@ -36,6 +36,10 @@ Lokale Projektablage und freigegebene SharePoint- oder OneDrive-Quellen. Firefli
 - Eingabe: Kunden- oder Projektbezug, vereinbarter Lieferumfang, Berichtszeitraum, zulässige Quellen und Abnahmekriterien.
 - Ausgabe: Entwurf oder Prüfbefund mit Quellen, Lücken, offenen Entscheidungen und Abnahmestand.
 
+## Ergebnisprüfung
+
+Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
 ## Kill-Kriterium
 
 Bei fehlender Nachvollziehbarkeit der entscheidenden Angaben oder einem Zugriff außerhalb der Freigabe den Lauf stoppen. Wiederaufnahme erst nach Klärung und Martins Entscheidung. Ein betrieblicher Pilot braucht vorab eigene Messkriterien.

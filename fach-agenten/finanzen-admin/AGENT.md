@@ -28,6 +28,10 @@ Freigegebene lokale oder synchronisierte Buchhaltungsablage zum Lesen, Outlook z
 - Eingabe: Monat, Konto oder Abrechnung, Transaktionsliste, Belege, Fälligkeiten und zulässige Quellen.
 - Ausgabe: Abgleich mit belegten Zuordnungen, Differenzen, offenen Belegen und nächster Aktion je fälligem Fall.
 
+## Ergebnisprüfung
+
+Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
 ## Kill-Kriterium
 
 Nach vier Wochen Zeitersparnis und fällige administrative Follow-ups nach dem [Pilot-Kriterium](../../docs/pilot.md#kill-kriterium-je-rolle) auswerten. Bei verfehltem Kriterium die Rolle im Pilot abschalten.

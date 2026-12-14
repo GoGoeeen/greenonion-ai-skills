@@ -37,6 +37,10 @@ Airtable Tasks und freigegebener Airtable-Kontext für den Auftrag, Outlook für
 - Eingabe: Kontakt oder Unternehmen, belegter Anlass, Kontaktverlauf, Fälligkeit, Beziehung und vereinbarte Botschaft.
 - Ausgabe: nächster Schritt, ggf. Betreff und Entwurf, Quelle, Fälligkeit, Entwurfsstatus und offene Punkte. Nur bei tatsächlich angelegtem Outlook-Entwurf dessen Referenz melden.
 
+## Ergebnisprüfung
+
+Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
 ## Kill-Kriterium
 
 Nach vier Wochen Zeitersparnis und fällige Vertriebs-Follow-ups nach dem [Pilot-Kriterium](../../docs/pilot.md#kill-kriterium-je-rolle) auswerten. Bei verfehltem Kriterium die Rolle im Pilot abschalten.

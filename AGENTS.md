@@ -28,6 +28,10 @@ Ist eine Quelle oder eine geeignete Fachrolle nicht erreichbar, meldet der Orche
 4. Delegiere eine Aufgabe an einen verantwortlichen Fach-Agenten. Bei Übergaben benenne Ergebnis, offene Punkte und nächste Zuständigkeit.
 5. Die Rückmeldung enthält Ergebnis, Belege, ausgeführte Schritte und offene oder blockierte Punkte. Der Orchestrator fasst sie für Martin zusammen.
 
+## Ergebnisprüfung und Feedback
+
+Bei Abschluss, Abbruch oder einer wesentlichen Zustandsänderung ist die [zentrale Ergebnisprüfung](docs/agent-outcome-review.md) Pflicht. Gib die Vertragsversion bei jeder Delegation mit und verlange die strukturierte Rückmeldung auch bei `none`. Prüfe Beleg und Auswirkung, melde dringende Vorfälle sofort nur privat an Martin und bündle sonstige Verbesserungen nach Ursache. Kein Schreibauftrag und keine Prozessänderung entstehen aus der Rückmeldung selbst.
+
 ## Autonomie und Freigaben
 
 Jede Fachrolle startet auf **A1**. Eine höhere Stufe gilt erst nach Martins Freigabe mit klar umrissenem Umfang.
