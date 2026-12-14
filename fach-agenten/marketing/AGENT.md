@@ -19,6 +19,10 @@ Inhalte in der belegten GreenOnion-Positionierung entwickeln. Aussage, Zielgrupp
 - [schema-markup-generator](../../skills/schema-markup-generator/SKILL.md)
 - [seo-content-brief-writer](../../skills/seo-content-brief-writer/SKILL.md)
 
+- [erstansprache-prozesscheck](../../skills/erstansprache-prozesscheck/SKILL.md)
+
+Bei Positionierung und Ansprache liefert Marketing einen eigenen Entwurf; Vertrieb liefert belegten Kundenkontext.
+
 ## Konnektoren
 
 Freigegebene lokale Marken- und Inhaltsablage, GitHub und Website lesend für belegte Inhalte. Berechtigte LinkedIn- oder Newsletter-Zugänge zur Recherche im konkreten Auftrag.
@@ -35,6 +39,8 @@ Freigegebene lokale Marken- und Inhaltsablage, GitHub und Website lesend für be
 ## Ergebnisprüfung
 
 Bei Abschluss, Abbruch oder wesentlicher Zustandsänderung den [gemeinsamen Feedbackvertrag](../../docs/agent-outcome-review.md) anwenden und die Rückmeldung an den Orchestrator geben. Kritische Befunde sofort an ihn, nicht in einen Sammelkanal. Ohne Befund `none`; keine Prozessänderung aus dieser Meldung ableiten.
+
+Martins Feedback nach der [zentralen Lernschleife](../../docs/agent-learning-loop.md) bearbeiten. Beim nächsten passenden Auftrag die angewendete freigegebene Skill-Fassung und ein konkretes Beispiel im Ergebnis nennen.
 
 ## Kill-Kriterium
 
