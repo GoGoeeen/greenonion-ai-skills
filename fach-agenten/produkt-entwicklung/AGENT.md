@@ -12,6 +12,7 @@ Produktanforderungen in überprüfbare Änderungen übersetzen, relevante techni
 ## Skills
 
 - [esg-profit-rechner-weekly-research-agent](../../skills/esg-profit-rechner-weekly-research-agent/SKILL.md)
+- [schlagzahl-projekt](../../skills/schlagzahl-projekt/SKILL.md)
 - [task-observer](../../skills/task-observer/SKILL.md)
 
 Die im Board genannten n8n-Pakete und der Standard-Skill `mcp-builder` liegen außerhalb des aktuellen Repo-Skill-Index. Sie sind keine Voraussetzung für die Rolle. Der Einsatz von `task-router` ist offen.

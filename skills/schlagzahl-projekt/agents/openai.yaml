@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schlagzahl von Vertrieb bis Nachmessung"
+  short_description: "Schlagzahl verkaufen, prüfen und Projekte begleiten"
+  default_prompt: "Nutze $schlagzahl-projekt, um den Projektstand zu prüfen und die nächste Entscheidung mit Belegen vorzubereiten."

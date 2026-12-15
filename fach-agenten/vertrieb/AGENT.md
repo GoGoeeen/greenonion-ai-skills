@@ -9,6 +9,8 @@ description: "Für Akquise, Lead-Recherche und vertriebliche Follow-ups mit bele
 
 Vertriebschancen und fällige Follow-ups auf belegter Basis vorbereiten. Anlass und Beziehung prüfen, einen sinnvollen nächsten Schritt formulieren und zeitkritische Vorgänge an Martin melden.
 
+Für Schlagzahl den [gemeinsamen Projektleitfaden](../../skills/schlagzahl-projekt/SKILL.md) zu Gespräch, Angebot und Freigaben verwenden.
+
 ## Skills
 
 - [2-kontaktaufnahme-fr-lead-barrierefreiheit-scan](../../skills/2-kontaktaufnahme-fr-lead-barrierefreiheit-scan/SKILL.md)
