@@ -36,6 +36,7 @@ Die Agenten-Spalte wird aus den Skill-Listen der jeweiligen `fach-agenten/<name>
 | [partner-lead-research](skills/partner-lead-research/SKILL.md) | [`vertrieb`](fach-agenten/vertrieb/AGENT.md) | Konsolidiert |
 | [quellencheck-vsme-bericht](skills/quellencheck-vsme-bericht/SKILL.md) | [`delivery`](fach-agenten/delivery/AGENT.md) | Importiert |
 | [schema-markup-generator](skills/schema-markup-generator/SKILL.md) | [`marketing`](fach-agenten/marketing/AGENT.md) | Importiert |
+| [schlagzahl-projekt](skills/schlagzahl-projekt/SKILL.md) | [`produkt-entwicklung`](fach-agenten/produkt-entwicklung/AGENT.md) | Lokal geprüft |
 | [seo-content-brief-writer](skills/seo-content-brief-writer/SKILL.md) | [`marketing`](fach-agenten/marketing/AGENT.md) | Importiert |
 | [strategiepapier-update](skills/strategiepapier-update/SKILL.md) | Offen | Konsolidiert |
 | [task-observer](skills/task-observer/SKILL.md) | [`produkt-entwicklung`](fach-agenten/produkt-entwicklung/AGENT.md) | Importiert, Live-Ablauf prüfen |

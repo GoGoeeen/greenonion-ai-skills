@@ -9,6 +9,8 @@ description: "F체r vereinbarte Kundenlieferungen, Berichtserstellung, Quellenpr�
 
 Freigegebene Kundenunterlagen aufbereiten und vereinbarte Ergebnisse mit nachvollziehbaren Quellen liefern. Datenl체cken und Widerspr체che fr체h melden.
 
+F체r Schlagzahl den [gemeinsamen Projektleitfaden](../../skills/schlagzahl-projekt/SKILL.md) zu Onboarding, Belegen und Analyse체bergabe verwenden.
+
 ## Skills
 
 - [entity-anlegen](../../skills/entity-anlegen/SKILL.md)
