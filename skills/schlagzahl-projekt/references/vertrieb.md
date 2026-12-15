@@ -8,6 +8,19 @@ Das kostenlose Erstgespräch dauert laut Angebotsstand etwa 20 bis 30 Minuten. E
 
 Bei Wachstum etwa fragen, was bei mehr Anfragen zuerst liegen bliebe. Bei einer geplanten Einstellung klären, welche Tätigkeit die neue Person übernehmen sollte. Bei fehlender Liquidität mit Lieferung, Rechnungslegung und Zahlung beginnen. Nicht jedem Betrieb dieselbe Wachstumsgeschichte erzählen.
 
+### 20-Minuten-Leitfaden für die Gesprächsvorbereitung
+
+Wenn Martin ein Schlagzahl-Erstgespräch oder ein erstes Orientierungsgespräch vorbereiten lässt, erstelle aus dem bekannten Kundenanlass die folgende Tabelle als direkt nutzbaren Gesprächsleitfaden. Die Zeitblöcke sind Richtwerte. Gib je Block eine passende Formulierung in direkter Rede und einen klaren Haltepunkt. Übernimm den vom Kunden genannten Ablauf, wenn er vom vorbereiteten Beispiel abweicht. Ist der Anlass noch offen, formuliere eine offene Einstiegsfrage statt eine Schwachstelle zu unterstellen.
+
+| Zeit | Was im Gespräch passiert | Formulierungsbeispiel |
+|---|---|---|
+| 0–3 Min. | Die offene Entscheidung des Betriebs klären. Nicht mit KI, einem Tool oder einer fertigen Lösung einsteigen. | „Bei welchem Ablauf sind Sie noch nicht sicher, ob sich eine Änderung lohnt? Was würden Sie gern entscheiden können?“ |
+| 3–10 Min. | Einen typischen konkreten Vorgang erst erzählen lassen. Nur zum Verständnis unterbrechen. Notieren: Wo braucht es Fachurteil, wo wird gesucht oder nachgefragt, was wiederholt sich? Keine Lösungen am einzelnen Schritt vorschlagen. | „Nehmen wir einen typischen Fall. Wie ist der bei Ihnen vom Eingang bis zum Ergebnis gelaufen?“ |
+| 10–16 Min. | Einen Punkt in den Worten des Betriebs spiegeln. Mit Häufigkeit, Aufwand und tatsächlicher Wirkung prüfen, ob er relevant ist. Notwendige Prüfung oder externe Wartezeit nicht automatisch als vermeidbar behandeln. | „Habe ich Sie richtig verstanden: [Beobachtung]? Wie oft kommt das vor? Wenn dieser Schritt leichter würde, was würde sich für Sie oder Ihre Kunden tatsächlich ändern?“ |
+| 16–20 Min. | Untersuchungsfrage und möglichen nächsten Schritt zusammenfassen. Einen Ertrags-Check nur anbieten, wenn der Betrieb die Frage tatsächlich beantworten will und weitere Fälle sie klären können. Sonst einfache Klärung empfehlen oder es dabei belassen. | „Dann wäre die Frage: [Frage in den Worten des Betriebs]. Wir könnten an mehreren Fällen prüfen, ob sich eine Änderung lohnt. Danach hätten Sie [konkrete Entscheidungsgrundlage]. Ist das eine Entscheidung, die Sie damit treffen möchten?“ |
+
+Ein typischer Fall aus dem Kopf genügt für den Einstieg. Keine Exporte oder Postfachzugriffe voraussetzen. In der Vorbereitung keine unbelegten Einsparungen, fixen Preise oder Aussagen über tatsächliche Kundenprozesse einsetzen. Interesse ist keine Zusage; der Gesprächsleitfaden löst keine externen Aktionen aus.
+
 | Phase | Klärung | Ergebnis |
 |---|---|---|
 | Erstkontakt | Warum jetzt, mit wem, für welchen Betrieb und welchen Vorgang? | Anlass und nächster Kontakt |
